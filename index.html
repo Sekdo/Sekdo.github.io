@@ -76,40 +76,39 @@
 
   main { max-width: 980px; margin: 0 auto; padding: 18px 20px 70px; }
 
-  /* ---------- 금속 판 (모서리 잘린 틀) ---------- */
-  .frame { position: relative; filter: drop-shadow(0 0 10px rgba(49, 225, 255, .12)) drop-shadow(0 10px 24px rgba(0, 0, 0, .6)); transition: filter .25s; }
-  .frame > .edge { padding: 1px;
-    background: linear-gradient(160deg, var(--edge-hi), var(--edge) 30%, #11161d 60%, var(--edge) 100%);
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-  .panel { position: relative;
-    background:
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
-      linear-gradient(170deg, rgba(38, 45, 56, .86), rgba(27, 32, 40, .84) 35%, rgba(14, 17, 23, .9));
-    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-    padding: 22px 24px; }
-  .panel::before { /* 위 빛줄 */ content: ""; position: absolute; left: var(--cut); right: 18%; top: 0; height: 2px;
-    background: linear-gradient(90deg, var(--cyan), transparent); opacity: .8; }
-  .rivet { position: absolute; width: 5px; height: 5px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #9aa9ba, #2a323d 70%); }
-  .rivet.tr { top: 9px; right: 10px; } .rivet.bl { bottom: 9px; left: 10px; }
-
-  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-  .maps .frame:hover { filter: drop-shadow(0 0 16px rgba(255, 179, 71, .35)) drop-shadow(0 10px 24px rgba(0, 0, 0, .6)); }
+  /* ---------- 유리 판 (스타 2 UI 느낌 : 뒤 장면이 비치는 반투명 · 청록 홀로그램 테두리 · 모서리 꺾쇠) ---------- */
+  .frame { position: relative; transition: transform .25s; }
+  .frame > .edge { border-radius: 6px; padding: 1px;
+    background: linear-gradient(135deg, rgba(140, 215, 255, .55), rgba(140, 215, 255, .06) 35%, rgba(140, 215, 255, .04) 65%, rgba(255, 170, 80, .35));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55); transition: background .25s, box-shadow .25s; }
+  .panel { position: relative; border-radius: 5px; padding: 22px 24px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(16, 26, 40, .6), rgba(6, 10, 18, .74));
+    -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25); }
+  .panel::before { /* 위 빛줄 */ content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(120, 220, 255, .95), transparent); }
+  .panel::after { /* 유리 번들거림 */ content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .07), transparent 32%); }
+  .rivet { position: absolute; width: 14px; height: 14px; border: 0 solid var(--cyan); opacity: .85; filter: drop-shadow(0 0 4px var(--cyan)); }
+  .rivet.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; } .rivet.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .maps .frame:hover { transform: translateY(-3px); }
+  .maps .frame:hover > .edge { background: linear-gradient(135deg, rgba(255, 195, 110, .75), rgba(255, 170, 80, .08) 40%, rgba(140, 215, 255, .08) 70%, rgba(140, 215, 255, .5));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 26px rgba(255, 160, 60, .25); }
+  .sec { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; font-size: .72rem; letter-spacing: .45em; color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan-dim); }
+  .sec::before, .sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(120, 220, 255, .5)); }
+  .sec::after { background: linear-gradient(90deg, rgba(120, 220, 255, .5), transparent); }
 
   .tag { font-size: .7rem; letter-spacing: .3em; color: var(--cyan); }
   .card-top { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
-  .emblem { flex: none; width: 64px; height: 72px; display: grid; place-items: center;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-    background: linear-gradient(160deg, #3b2a12, #120c05); position: relative;
-    font-weight: 900; font-size: 1.35rem; color: var(--amber); text-shadow: 0 0 10px rgba(255, 170, 60, .7); }
-  .emblem::after { content: ""; position: absolute; inset: 3px; clip-path: inherit;
-    border: 0; background: radial-gradient(circle at 50% 30%, rgba(255, 190, 90, .25), transparent 65%); }
+  .emblem { flex: none; width: 64px; height: 72px; display: grid; place-items: center; position: relative;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #ffd38a, #a4500d); }
+  .emblem::after { content: ""; position: absolute; inset: 2px; clip-path: inherit;
+    background: radial-gradient(circle at 50% 28%, rgba(120, 60, 15, .95), rgba(10, 9, 12, .96) 72%); }
+  .emblem b { position: relative; z-index: 1; font-weight: 900; font-size: 1.35rem; color: var(--amber-hi); text-shadow: 0 0 12px rgba(255, 170, 60, .9); }
   .card h2 { margin: 0; font-size: 1.35rem; letter-spacing: .03em; }
-  .ver { display: inline-block; margin-top: 4px; padding: 0 10px; font-size: .82rem; font-weight: bold;
-    color: #1b0f02; background: linear-gradient(180deg, var(--amber-hi), var(--amber));
-    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
-  .meta { display: flex; gap: 18px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid rgba(111, 129, 151, .2);
+  .ver { display: inline-block; margin-top: 6px; padding: 0 10px; font-size: .8rem; font-weight: bold; letter-spacing: .05em;
+    color: var(--amber-hi); background: rgba(255, 170, 60, .12); border: 1px solid rgba(255, 185, 90, .55); border-radius: 3px; }
+  .meta { display: flex; gap: 18px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid rgba(120, 220, 255, .16);
     font-size: .85rem; color: var(--dim); }
   .meta span b { color: var(--text); font-weight: normal; margin-left: 6px; }
 
@@ -183,12 +182,13 @@
 </header>
 
 <main>
-  <div class="maps" id="maps">
+  <div class="sec" id="maps"><span>AVAILABLE MAPS</span></div>
+  <div class="maps">
     <div class="frame rise d1"><div class="edge"><div class="panel card">
       <i class="rivet tr"></i><i class="rivet bl"></i>
       <div class="tag">MAP 01</div>
       <div class="card-top">
-        <div class="emblem">Ⅱ</div>
+        <div class="emblem"><b>Ⅱ</b></div>
         <div>
           <h2>마린키우기 세로2</h2>
           <span class="ver">v3.31</span>
@@ -203,7 +203,7 @@
       <i class="rivet tr"></i><i class="rivet bl"></i>
       <div class="tag">MAP 02</div>
       <div class="card-top">
-        <div class="emblem">BM</div>
+        <div class="emblem"><b>BM</b></div>
         <div>
           <h2>마린키우기 BabyMon</h2>
           <span class="ver">v1.22</span>

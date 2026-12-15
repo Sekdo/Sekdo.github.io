@@ -87,7 +87,7 @@ void main() {
   // 태양 : 심 · 번짐 · 빛살 · 가로 렌즈 빛줄
   float core = exp(-sd * 55.) * 4. + exp(-sd * 14.) * 1.2 + exp(-sd * 4.) * .35;
   float above = smoothstep(-.005, .03, -h);                       // 지평선 위만 (빛살 · 빛줄이 땅에 안 박히게)
-  float ray = pow(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 10.) * exp(-sd * 5.) * .3 * above;
+  float ray = pow(max(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 0.), 10.) * exp(-sd * 5.) * .3 * above;
   float streak = exp(-abs(sp.y) * 160.) * exp(-abs(sp.x) * 1.1) * 1.;
   col += vec3(1., .78, .45) * core + vec3(1., .7, .4) * ray + vec3(.55, .85, 1.) * streak;
   // 렌즈 고스트 (태양 → 화면 가운데 반대쪽)
