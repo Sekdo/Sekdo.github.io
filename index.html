@@ -25,7 +25,7 @@
   #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
   #bh { --s: min(72vmin, 780px); position: fixed; z-index: -2; pointer-events: none; width: var(--s); height: var(--s); top: calc(var(--s) * -0.2); right: calc(var(--s) * -0.43); filter: drop-shadow(0 0 22px rgba(255, 150, 60, .35)); }
   @media (max-width: 560px) { #bh { --s: 92vw; top: -34vw; right: -48vw; } }
-  /* 함대 : 배틀크루저 2 · 레이스 3 · 발키리 2 , 왼쪽 아래에서 블랙홀로 날아가며 작아지고 사라짐 */
+  /* 함대 : 배틀크루저 2 · 레이스 3 · 발키리 2 (스타 HD 노멀 맵으로 다시 비춤 : 블랙홀 쪽 주황 주광 · 청록 테두리 , 새 불꽃 꼬리) , 제목 띠를 지나 블랙홀로 */
   .fleet { --u: 12px; position: fixed; left: 0; top: 0; z-index: -2; pointer-events: none; font-size: var(--u); width: 20em; height: 12em;
     transform-origin: 6.5em 4.2em; animation: fly 80s linear infinite; will-change: transform, opacity; }
   @keyframes fly {
@@ -33,18 +33,17 @@
     100% { transform: translate(calc(94vw - 6.5em), calc(19vh - 4.2em)) scale(.14); opacity: 0; } }
   .ship { position: absolute; animation: bob 7s ease-in-out infinite alternate; }
   .ship img { position: absolute; inset: 0; width: 100%; height: auto; display: block; }
-  .ship img.e0, .ship img.e1 { mix-blend-mode: screen; filter: drop-shadow(0 0 6px rgba(255, 150, 50, .9)); }
-  .ship img.e1 { animation: flick .14s steps(1) infinite; }
+  .ship img.pl { mix-blend-mode: screen; animation: burn .11s steps(2) infinite alternate; }
   .ship.far { filter: brightness(.62) saturate(.8) blur(.4px); }
   @keyframes bob { from { transform: translateY(-.25em); } to { transform: translateY(.25em); } }
-  @keyframes flick { 50% { opacity: 0; } }
+  @keyframes burn { from { opacity: .78; } to { opacity: 1; } }
   @media (max-width: 560px) {
     .fleet { --u: 7px; animation-name: flym; }
     @keyframes flym {
       0% { transform: translate(-60vw, calc(30vh - 4.2em)) scale(1); opacity: 0; } 5% { opacity: 1; } 82% { opacity: 1; }
       100% { transform: translate(calc(100vw - 6.5em), calc(6vh - 4.2em)) scale(.2); opacity: 0; } }
   }
-  @media (prefers-reduced-motion: reduce) { .fleet { animation: none; transform: translate(4vw, calc(28vh - 4.2em)) scale(.8); } .ship, .ship img.e1 { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .fleet { animation: none; transform: translate(4vw, calc(28vh - 4.2em)) scale(.8); } .ship, .ship img.pl { animation: none; } }
   .vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 90% 70% at 50% 35%, transparent 40%, rgba(0, 0, 0, .75) 100%); }
 
@@ -160,13 +159,14 @@
 <canvas id="sky"></canvas>
 <canvas id="bh" aria-hidden="true"></canvas>
 <div class="fleet" aria-hidden="true">
-  <div class="ship far" style="left:-7em;top:6.4em;width:7.6em;animation-delay:-3s"><img src="assets/bc.webp" alt=""><img class="e0" src="assets/bc_eng0.webp" alt=""><img class="e1" src="assets/bc_eng1.webp" alt=""></div>
-  <div class="ship far" style="left:-3.5em;top:-2.6em;width:4.2em;animation-delay:-5s"><img src="assets/valk.webp" alt=""><img class="e0" src="assets/valk_eng0.webp" alt=""><img class="e1" src="assets/valk_eng1.webp" alt=""></div>
-  <div class="ship " style="left:9.5em;top:-4.2em;width:4.6em;animation-delay:-1s"><img src="assets/wraith.webp" alt=""><img class="e0" src="assets/wraith_eng0.webp" alt=""><img class="e1" src="assets/wraith_eng1.webp" alt=""></div>
-  <div class="ship " style="left:0em;top:0em;width:13em;animation-delay:0s"><img src="assets/bc.webp" alt=""><img class="e0" src="assets/bc_eng0.webp" alt=""><img class="e1" src="assets/bc_eng1.webp" alt=""></div>
-  <div class="ship " style="left:13.2em;top:1.2em;width:4.2em;animation-delay:-4s"><img src="assets/wraith.webp" alt=""><img class="e0" src="assets/wraith_eng0.webp" alt=""><img class="e1" src="assets/wraith_eng1.webp" alt=""></div>
-  <div class="ship " style="left:9em;top:7.6em;width:4.4em;animation-delay:-2.5s"><img src="assets/wraith.webp" alt=""><img class="e0" src="assets/wraith_eng0.webp" alt=""><img class="e1" src="assets/wraith_eng1.webp" alt=""></div>
-  <div class="ship " style="left:2.5em;top:8.4em;width:4.6em;animation-delay:-6s"><img src="assets/valk.webp" alt=""><img class="e0" src="assets/valk_eng0.webp" alt=""><img class="e1" src="assets/valk_eng1.webp" alt=""></div>
+  <div class="ship far" style="left:-11.26em;top:6.18em;width:11.93em;animation-delay:-3s"><img class="pl" src="assets/bc_plume.webp" alt=""><img src="assets/bc.webp" alt=""></div>
+  <div class="ship far" style="left:-7.57em;top:-2.86em;width:8.29em;animation-delay:-5s"><img class="pl" src="assets/valk_plume.webp" alt=""><img src="assets/valk.webp" alt=""></div>
+  <div class="ship " style="left:5.45em;top:-3.57em;width:8.67em;animation-delay:-1s"><img class="pl" src="assets/wraith_plume.webp" alt=""><img src="assets/wraith.webp" alt=""></div>
+  <div class="ship " style="left:-7.29em;top:-0.38em;width:20.42em;animation-delay:0s"><img class="pl" src="assets/bc_plume.webp" alt=""><img src="assets/bc.webp" alt=""></div>
+  <div class="ship " style="left:9.5em;top:1.78em;width:7.92em;animation-delay:-4s"><img class="pl" src="assets/wraith_plume.webp" alt=""><img src="assets/wraith.webp" alt=""></div>
+  <div class="ship " style="left:5.12em;top:8.21em;width:8.3em;animation-delay:-2.5s"><img class="pl" src="assets/wraith_plume.webp" alt=""><img src="assets/wraith.webp" alt=""></div>
+  <div class="ship " style="left:-1.95em;top:8.11em;width:9.08em;animation-delay:-6s"><img class="pl" src="assets/valk_plume.webp" alt=""><img src="assets/valk.webp" alt=""></div>
+</div>
 </div>
 <div class="vignette"></div>
 
