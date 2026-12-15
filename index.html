@@ -24,7 +24,7 @@
     overflow-x: hidden;
   }
   #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -3; display: block; background: #04060b; }
-  /* 함대 : 배틀크루저 2 · 레이스 3 · 발키리 2 (스타 HD 노멀 맵으로 다시 비춤 : 태양 역광 주황 테두리 · 청록 행성빛 , 새 불꽃 꼬리) , 지평선 위에서 둘째 행성 쪽으로 */
+  /* 함대 : 배틀크루저 2 · 레이스 3 · 발키리 2 (스타 HD 노멀 · 반사 · AO 맵으로 새로 그림 : 어두운 강철 · 청록 행성빛 테두리 · 창문 불빛 · 끝 표시등 · 청백 이온 불꽃 · 빛번짐) , 지평선 위에서 둘째 행성 쪽으로 */
   .fleet { --u: 12px; position: fixed; left: 0; top: 0; z-index: -2; pointer-events: none; font-size: var(--u); width: 20em; height: 12em;
     transform-origin: 6.5em 4.2em; animation: fly 80s linear infinite; will-change: transform, opacity; }
   @keyframes fly {
@@ -33,7 +33,7 @@
   .ship { position: absolute; animation: bob 7s ease-in-out infinite alternate; }
   .ship img { position: absolute; inset: 0; width: 100%; height: auto; display: block; }
   .ship img.pl { mix-blend-mode: screen; animation: burn .11s steps(2) infinite alternate; }
-  .ship.far { filter: brightness(.62) saturate(.8) blur(.4px); }
+  .ship.far { filter: brightness(.55) saturate(.85) blur(.5px); }
   @keyframes bob { from { transform: translateY(-.25em); } to { transform: translateY(.25em); } }
   @keyframes burn { from { opacity: .78; } to { opacity: 1; } }
   @media (max-width: 560px) {
@@ -159,13 +159,13 @@
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="fleet" aria-hidden="true">
-  <div class="ship far" style="left:-11.26em;top:6.16em;width:11.93em;animation-delay:-3s"><img class="pl" src="assets/bc_plume.webp?v=3" alt=""><img src="assets/bc.webp?v=3" alt=""></div>
-  <div class="ship far" style="left:-7.57em;top:-2.86em;width:8.27em;animation-delay:-5s"><img class="pl" src="assets/valk_plume.webp?v=3" alt=""><img src="assets/valk.webp?v=3" alt=""></div>
-  <div class="ship " style="left:5.45em;top:-3.44em;width:8.57em;animation-delay:-1s"><img class="pl" src="assets/wraith_plume.webp?v=3" alt=""><img src="assets/wraith.webp?v=3" alt=""></div>
-  <div class="ship " style="left:-7.29em;top:-0.41em;width:20.42em;animation-delay:0s"><img class="pl" src="assets/bc_plume.webp?v=3" alt=""><img src="assets/bc.webp?v=3" alt=""></div>
-  <div class="ship " style="left:9.5em;top:1.89em;width:7.82em;animation-delay:-4s"><img class="pl" src="assets/wraith_plume.webp?v=3" alt=""><img src="assets/wraith.webp?v=3" alt=""></div>
-  <div class="ship " style="left:5.12em;top:8.33em;width:8.19em;animation-delay:-2.5s"><img class="pl" src="assets/wraith_plume.webp?v=3" alt=""><img src="assets/wraith.webp?v=3" alt=""></div>
-  <div class="ship " style="left:-1.95em;top:8.11em;width:9.05em;animation-delay:-6s"><img class="pl" src="assets/valk_plume.webp?v=3" alt=""><img src="assets/valk.webp?v=3" alt=""></div>
+  <div class="ship far" style="left:-11.63em;top:6.05em;width:12.53em;animation-delay:-3s"><img class="pl" src="assets/bc_plume.webp?v=4" alt=""><img src="assets/bc.webp?v=4" alt=""></div>
+  <div class="ship far" style="left:-7.85em;top:-2.94em;width:8.87em;animation-delay:-5s"><img class="pl" src="assets/valk_plume.webp?v=4" alt=""><img src="assets/valk.webp?v=4" alt=""></div>
+  <div class="ship " style="left:4.9em;top:-3.76em;width:9.41em;animation-delay:-1s"><img class="pl" src="assets/wraith_plume.webp?v=4" alt=""><img src="assets/wraith.webp?v=4" alt=""></div>
+  <div class="ship " style="left:-7.92em;top:-0.6em;width:21.42em;animation-delay:0s"><img class="pl" src="assets/bc_plume.webp?v=4" alt=""><img src="assets/bc.webp?v=4" alt=""></div>
+  <div class="ship " style="left:9em;top:1.6em;width:8.59em;animation-delay:-4s"><img class="pl" src="assets/wraith_plume.webp?v=4" alt=""><img src="assets/wraith.webp?v=4" alt=""></div>
+  <div class="ship " style="left:4.6em;top:8.02em;width:9em;animation-delay:-2.5s"><img class="pl" src="assets/wraith_plume.webp?v=4" alt=""><img src="assets/wraith.webp?v=4" alt=""></div>
+  <div class="ship " style="left:-2.27em;top:8.03em;width:9.72em;animation-delay:-6s"><img class="pl" src="assets/valk_plume.webp?v=4" alt=""><img src="assets/valk.webp?v=4" alt=""></div>
 </div>
 
 <div class="hud">
