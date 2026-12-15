@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마린키우기 · Sekdo</title>
-<meta name="description" content="StarCraft : Remastered 유즈맵 마린키우기 세로2 · BabyMon 맵 받는 곳">
+<title>StarCraft Use Map Archive · Sekdo</title>
+<meta name="description" content="StarCraft : Remastered 유즈맵 저장소 (Sekdo) · 세로2 · BabyMon 맵 받는 곳">
 <style>
   :root {
     --bg: #05070b;
@@ -39,7 +39,8 @@
   /* ---------- 제목 ---------- */
   header { text-align: center; padding: 64px 20px 30px; }
   .kicker { font-size: .78rem; letter-spacing: .5em; color: var(--cyan); text-shadow: 0 0 10px var(--cyan-dim); }
-  h1 { margin: 10px 0 6px; font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 900; letter-spacing: .08em; line-height: 1.1; }
+  h1 { margin: 12px auto 8px; max-width: 900px; font-family: "Bahnschrift", "Segoe UI", "Malgun Gothic", sans-serif; font-size: clamp(2rem, 6.4vw, 4rem); font-weight: 700; letter-spacing: .1em; line-height: 1.15; }
+  h1 .br { display: block; height: 0; }
   h1 .ch { display: inline-block; min-width: .5em;
     background: linear-gradient(180deg, var(--amber-hi) 0%, var(--amber) 45%, var(--amber-deep) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -142,9 +143,9 @@
 </div>
 
 <header>
-  <div class="kicker">MARINE · TRAINING</div>
-  <h1 id="title" aria-label="마린키우기">마린키우기</h1>
-  <div class="sub">유즈맵 마린키우기 · 맵 받는 곳</div>
+  <div class="kicker">SEKDO · REMASTERED</div>
+  <h1 id="title" aria-label="StarCraft Use Map Archive">STARCRAFT<br>USE MAP ARCHIVE</h1>
+  <div class="sub">스타크래프트 유즈맵 저장소</div>
   <div class="rule"></div>
 </header>
 
@@ -194,7 +195,7 @@
   </div></div></div>
 </main>
 
-<footer>SEKDO · MARINE MAPS</footer>
+<footer>SEKDO · USE MAP ARCHIVE</footer>
 
 <script>
 // 별 하늘 (느리게 흐르고 반짝임)
@@ -227,15 +228,22 @@
 
 // 제목 글자 풀기 (청록 무늬 → 하얀 번쩍 → 주황)
 (() => {
-  const el = document.getElementById('title'), text = el.textContent, pool = '▚▞▙▟◢◣◤◥#%&*+=ㅁㅂㅈㄷㄱ01';
+  const el = document.getElementById('title'), lines = el.innerText.split('\n'), pool = '▚▞▙▟◢◣◤◥#%&*+=<>/01';
   el.textContent = '';
-  const chs = [...text].map(c => { const s = document.createElement('span'); s.className = 'ch scr'; s.textContent = pool[0]; s.setAttribute('aria-hidden', 'true'); el.append(s); return {s, c}; });
+  const chs = []; // 줄 사이 = 줄바꿈 , 빈칸 = 그대로 (풀지 않음)
+  lines.forEach((ln, li) => {
+    if (li) { const b = document.createElement('span'); b.className = 'br'; el.append(b); }
+    for (const c of ln) {
+      if (c === ' ') { el.append(' '); continue; }
+      const s = document.createElement('span'); s.className = 'ch scr'; s.textContent = pool[0]; s.setAttribute('aria-hidden', 'true'); el.append(s); chs.push({s, c});
+    }
+  });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chs.forEach(o => { o.s.className = 'ch'; o.s.textContent = o.c; }); return; }
   const t0 = performance.now();
   (function step(t) {
     let done = true;
     chs.forEach((o, i) => {
-      const at = 250 + i * 110, k = t - t0;
+      const at = 250 + i * 55, k = t - t0;
       if (k < at) { done = false; if (Math.random() < .5) o.s.textContent = pool[Math.random() * pool.length | 0]; }
       else if (k < at + 90) { done = false; o.s.className = 'ch flash'; o.s.textContent = o.c; }
       else if (o.s.className !== 'ch') { o.s.className = 'ch'; o.s.textContent = o.c; } // 틱이 늦어 번쩍을 건너뛰어도 글자는 꼭 제자리로
