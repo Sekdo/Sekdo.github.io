@@ -23,6 +23,8 @@
     overflow-x: hidden;
   }
   #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+  #bh { --s: min(80vmin, 820px); position: fixed; z-index: -2; pointer-events: none; width: var(--s); height: var(--s); top: calc(var(--s) * -0.36); right: calc(var(--s) * -0.34); }
+  @media (max-width: 560px) { #bh { --s: 96vw; top: -30vw; right: -38vw; } }
   .vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 90% 70% at 50% 35%, transparent 40%, rgba(0, 0, 0, .75) 100%); }
 
@@ -136,6 +138,7 @@
 </head>
 <body>
 <canvas id="sky"></canvas>
+<canvas id="bh" aria-hidden="true"></canvas>
 <div class="vignette"></div>
 
 <div class="hud">
@@ -199,7 +202,7 @@
 <footer>PREGNANT_PARK · 임신박 · USE MAP ARCHIVE</footer>
 
 <script>
-// 우주 배경 : 성운 · 행성 (한 번 그려 둠) + 별 세 층 (천천히 흐르고 반짝임) + 가끔 별똥별
+// 우주 배경 : 성운 (한 번 그려 둠) + 별 세 층 (천천히 흐르고 반짝임) + 가끔 별똥별
 (() => {
   const cv = document.getElementById('sky'), g = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -220,8 +223,8 @@
     // 성운 : 띠를 따라 흩뿌린 부드러운 빛 덩어리 (더하기)
     c.globalCompositeOperation = 'lighter';
     const clouds = [
-      {x0: .55, y0: -.05, x1: 1.05, y1: .55, col: '40, 110, 200', n: 70, r: .16, a: .07},  // 오른쪽 위 파랑
-      {x0: .62, y0: .05, x1: .95, y1: .4, col: '60, 200, 230', n: 40, r: .09, a: .06},    // 청록 심
+      {x0: .5, y0: .1, x1: 1.05, y1: .6, col: '40, 110, 200', n: 60, r: .15, a: .035},  // 오른쪽 파랑 (옅게 , 위는 블랙홀 자리)
+      {x0: .7, y0: .02, x1: 1.0, y1: .3, col: '230, 130, 50', n: 25, r: .1, a: .03},    // 블랙홀 둘레 옅은 주황 빛
       {x0: -.05, y0: .25, x1: .45, y1: .75, col: '120, 40, 160', n: 70, r: .17, a: .06},  // 왼쪽 보라
       {x0: .05, y0: .35, x1: .35, y1: .6, col: '200, 60, 140', n: 35, r: .08, a: .05},    // 분홍 심
       {x0: .3, y0: .7, x1: .8, y1: 1.05, col: '210, 110, 40', n: 30, r: .12, a: .035},     // 아래 주황 (제목 색과 맞춤)
@@ -237,24 +240,6 @@
     // 아주 작은 별가루 (움직이지 않음)
     const dust = Math.round(W * H / 900);
     for (let i = 0; i < dust; i++) { c.fillStyle = `rgba(210, 220, 240, ${.08 + rnd() * .3})`; c.fillRect(rnd() * W, rnd() * H, .7, .7); }
-    // 행성 (왼쪽 아래 , 윗부분만 보임)
-    const pr = Math.min(W, H) * (W < 600 ? .55 : .62), px = W * (W < 600 ? .05 : .1), py = H + pr * .5;
-    const glow = c.createRadialGradient(px, py, pr * .95, px, py, pr * 1.35);
-    glow.addColorStop(0, 'rgba(70, 200, 255, .28)'); glow.addColorStop(1, 'rgba(70, 200, 255, 0)');
-    c.fillStyle = glow; c.fillRect(px - pr * 1.4, py - pr * 1.4, pr * 2.8, pr * 2.8);
-    c.save(); c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.clip();
-    const body = c.createRadialGradient(px + pr * .45, py - pr * .75, pr * .05, px, py, pr * 1.05);
-    body.addColorStop(0, '#3d6a86'); body.addColorStop(.35, '#1b3247'); body.addColorStop(.75, '#0a131d'); body.addColorStop(1, '#04070b');
-    c.fillStyle = body; c.fillRect(px - pr, py - pr, pr * 2, pr * 2);
-    c.globalAlpha = .12;
-    for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#8fc4dc' : '#0b1620'; c.beginPath(); c.ellipse(px, py - pr * (.2 + i * .09), pr * 1.2, pr * (.025 + rnd() * .03), -.18, 0, Math.PI * 2); c.fill(); }
-    c.globalAlpha = 1;
-    const shade = c.createLinearGradient(px - pr, py, px + pr * .6, py - pr * .9); // 밤 쪽
-    shade.addColorStop(0, 'rgba(0, 0, 0, .75)'); shade.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    c.fillStyle = shade; c.fillRect(px - pr, py - pr, pr * 2, pr * 2);
-    c.restore();
-    c.lineWidth = 2; c.strokeStyle = 'rgba(140, 230, 255, .55)'; c.shadowColor = '#5fdcff'; c.shadowBlur = 18;
-    c.beginPath(); c.arc(px, py, pr, -Math.PI * .62, -Math.PI * .02); c.stroke(); c.shadowBlur = 0;
   }
   function size() {
     R = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -317,6 +302,83 @@
     });
     if (!done) requestAnimationFrame(step);
   })(t0);
+})();
+
+// 블랙홀 (WebGL) : 빛이 휘는 길을 한 화소씩 따라가며 (슈바르츠실트 근사) 도는 원반 · 검은 그림자 · 빛 고리를 그림
+(() => {
+  const cv = document.getElementById('bh');
+  const gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: true, antialias: false});
+  if (!gl) { cv.remove(); return; }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
+  const FS = `precision highp float;
+uniform vec2 res; uniform float time;
+const float RIN = 2.6, ROUT = 10.0;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p) { float v = 0., a = .5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + 7.1; a *= .5; } return v; }
+vec4 disk(vec3 p, vec3 dir) {
+  float r = length(p.xz); if (r < RIN || r > ROUT) return vec4(0.);
+  float t = (r - RIN) / (ROUT - RIN);
+  float ang = time * 2.2 / pow(r, 1.5);               // 안쪽이 더 빨리 돎 (케플러)
+  float c = cos(ang), s = sin(ang); vec2 q = mat2(c, -s, s, c) * p.xz;
+  float n = fbm(q * 1.4), rings = .5 + .5 * sin(r * 6.5 + n * 5.);
+  float d = smoothstep(0., .06, t) * smoothstep(1., .45, t) * (.3 + .7 * n) * (.65 + .35 * rings);
+  vec3 hot = vec3(1., .95, .85), mid = vec3(1., .6, .22), cool = vec3(.8, .22, .05);
+  vec3 col = t < .35 ? mix(hot, mid, t / .35) : mix(mid, cool, (t - .35) / .65);
+  float b = 2.4 * pow(1. - t, 1.7) + .12;
+  vec3 v = normalize(vec3(-p.z, 0., p.x));             // 원반이 도는 쪽
+  float dop = 1. + .55 * dot(v, -dir);                 // 다가오는 쪽이 더 밝음
+  b *= pow(max(dop, .25), 3.);
+  return vec4(col * b, clamp(d * 1.25, 0., 1.));
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - .5 * res) / res.y;
+  float rl = -.22; uv = mat2(cos(rl), -sin(rl), sin(rl), cos(rl)) * uv; // 살짝 기울임
+  vec3 cam = vec3(0., 1.5, -21.), fw = normalize(-cam), rt = normalize(cross(vec3(0., 1., 0.), fw)), up = cross(fw, rt);
+  vec3 pos = cam, vel = normalize(fw + (uv.x * rt + uv.y * up) * 1.05);
+  vec3 hv = cross(pos, vel); float h2 = dot(hv, hv);
+  vec3 acc = vec3(0.); float al = 0.;
+  for (int i = 0; i < 260; i++) {
+    float r2 = dot(pos, pos), r = sqrt(r2);
+    if (r < 1.) { al = 1.; break; }                    // 사건의 지평선 = 검정
+    float dt = clamp(.07 * r, .02, 1.);
+    vel += -1.5 * h2 * pos / (r2 * r2 * r) * dt;        // 빛이 휨
+    vec3 np = pos + vel * dt;
+    if (pos.y * np.y < 0.) {                           // 원반 면을 지남
+      vec3 hp = mix(pos, np, pos.y / (pos.y - np.y));
+      vec4 dk = disk(hp, normalize(vel));
+      acc += (1. - al) * dk.rgb * dk.a; al += (1. - al) * dk.a;
+      if (al > .995) break;
+    }
+    pos = np;
+    if (r > 45. && dot(pos, vel) > 0.) break;
+  }
+  acc = 1. - exp(-acc * 1.35);                         // 밝기 눌러 담기
+  float e = smoothstep(.5, .44, length((gl_FragCoord.xy - .5 * res) / res.y)); // 네모 가장자리 감춤
+  gl_FragColor = vec4(acc, al) * e;
+}`;
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+  let pr;
+  try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); } catch (e) { console.warn('블랙홀 셰이더', e); cv.remove(); return; }
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(pr, 'res'), uTime = gl.getUniformLocation(pr, 'time');
+  function size() { // 화면에 보이는 크기 × 알맞은 배율 (휴대폰은 낮게)
+    const css = cv.getBoundingClientRect().width, k = Math.min(devicePixelRatio || 1, 1.5) * (innerWidth < 600 ? .55 : .8);
+    const n = Math.max(160, Math.min(900, Math.round(css * k))); cv.width = cv.height = n; gl.viewport(0, 0, n, n); gl.uniform2f(uRes, n, n);
+  }
+  let last = 0, t0 = performance.now();
+  function draw(t) {
+    if (!still) requestAnimationFrame(draw);
+    if (t - last < 33) return; last = t;                // 초당 30 번이면 충분
+    gl.uniform1f(uTime, still ? 0 : (t - t0) / 1000); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (still) { last = 0; draw(performance.now()); } }, 150); });
+  size(); requestAnimationFrame(draw);
 })();
 </script>
 </body>
