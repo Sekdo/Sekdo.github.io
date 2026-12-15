@@ -44,8 +44,8 @@ void main() {
     vec2 tq = vec2(atan(n.x, n.z) * 1.6 + time * .006, n.y * 2.);
     float t = fbm(tq * 3.);
     vec3 surf = mix(vec3(.05, .08, .12), vec3(.25, .4, .5), t);
-    col = surf * (.04 + 1.6 * pow(df, 1.4)) + vec3(.3, .8, 1.) * pow(df, 6.) * .5;
-    col += vec3(.2, .7, 1.) * pow(1. - n.z, 3.) * (.25 + 1.2 * df);   // 가장자리 대기
+    col = surf * (.04 + 1.6 * df * sqrt(df)) + vec3(.3, .8, 1.) * (df * df) * (df * df) * (df * df) * .5;
+    col += vec3(.2, .7, 1.) * (1. - n.z) * (1. - n.z) * (1. - n.z) * (.25 + 1.2 * df);   // 가장자리 대기
   }
   float halo = exp(-max(r2 - 1., 0.) * 9.) * step(1., r2);
   col += vec3(.25, .75, 1.) * halo * (.25 + .9 * max(dot(normalize(vec3(d2, 0.)), Ls), 0.)) * .8;
@@ -87,7 +87,8 @@ void main() {
   // 태양 : 심 · 번짐 · 빛살 · 가로 렌즈 빛줄
   float core = exp(-sd * 55.) * 4. + exp(-sd * 14.) * 1.2 + exp(-sd * 4.) * .35;
   float above = smoothstep(-.005, .03, -h);                       // 지평선 위만 (빛살 · 빛줄이 땅에 안 박히게)
-  float ray = pow(max(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 0.), 10.) * exp(-sd * 5.) * .3 * above;
+  float rw = clamp(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 0., 1.), rw2 = rw * rw, rw4 = rw2 * rw2; // pow 는 0 근처에서 화소가 깨져 곱셈으로
+  float ray = rw4 * rw4 * rw2 * exp(-sd * 5.) * .3 * above;
   float streak = exp(-abs(sp.y) * 160.) * exp(-abs(sp.x) * 1.1) * 1.;
   col += vec3(1., .78, .45) * core + vec3(1., .7, .4) * ray + vec3(.55, .85, 1.) * streak;
   // 렌즈 고스트 (태양 → 화면 가운데 반대쪽)
