@@ -33,7 +33,7 @@ void main() {
   col += vec3(.10, .05, .02) * smoothstep(.5, .95, fbm(p * 3.1 + 9.)) * .6;
   vec2 g = gl_FragCoord.xy / 2.2; vec2 gi = floor(g); float st = h21(gi);
   if (st > .993) { vec2 o = vec2(h21(gi + 7.), h21(gi + 13.)) - .5; float d = length(fract(g) - .5 - o * .6);
-    float tw = .55 + .45 * sin(time * (1. + st * 3.) + st * 50.); col += vec3(.85, .9, 1.) * smoothstep(.55, 0., d) * (st - .993) * 110. * tw; }
+    float tw = .55 + .45 * sin(time * (1. + st * 3.) + st * 50.); col += vec3(.85, .9, 1.) * (1. - smoothstep(0., .55, d)) * (st - .993) * 110. * tw; }
 
   // ----- 둘째 행성
   vec2 d2 = (p - P2) / R2; float r2 = length(d2);
@@ -57,15 +57,15 @@ void main() {
   if (h > 0.) {
     float ang = atan(dc.x, dc.y) * R;                             // 지평선을 따라
     float v = 1. / (h * 9. + .045);                               // 지평선 쪽으로 짓눌림 (원근)
-    vec2 q = vec2(ang * 3.2 + time * .012, v * .55);
-    float c1 = fbm(q), c2 = fbm(q + vec2(.04, .02));
-    float relief = clamp((c1 - c2) * 9. + .5, 0., 1.);            // 구름 둔덕 (태양 쪽이 밝음)
-    float cloud = smoothstep(.35, .8, c1);
+    vec2 q = vec2(ang * 1.5 + time * .01, v * .32);
+    float c1 = fbm(q) * .75 + fbm(q * 3.1 + 5.) * .25, c2 = fbm(q + vec2(-.06, .015)) * .75 + fbm((q + vec2(-.06, .015)) * 3.1 + 5.) * .25;
+    float relief = clamp((c1 - c2) * 14. + .45, 0., 1.4);          // 구름 둔덕 : 태양 (왼쪽) 쪽 면이 밝고 반대쪽은 그늘
+    float cloud = smoothstep(.38, .72, c1);
     float lit = exp(-sd * 2.6) * 1.8 + exp(-sd * .9) * .35;      // 태양에 가까울수록 밝음
     float depthFade = exp(-h * 3.2);
     vec3 dark = vec3(.035, .02, .015), warm = vec3(1., .5, .18), hot = vec3(1., .82, .5);
     vec3 s = dark * (.6 + cloud);
-    s += mix(warm, hot, cloud * relief) * lit * (.25 + .9 * cloud * relief) * depthFade;
+    s += mix(warm, hot, cloud * min(relief, 1.)) * lit * (.12 + 1.15 * cloud * relief) * depthFade;
     s += vec3(.04, .07, .1) * (1. - smoothstep(0., .25, h)) * smoothstep(.3, 1.5, abs(p.x - sun.x)); // 먼 쪽 지평선 푸른 안개
     // 폭격 자국 (빛나는 고리)
     for (int k = 0; k < 4; k++) {
@@ -86,13 +86,14 @@ void main() {
   col += atm * band * (.35 + 1.6 * exp(-sd * 2.)) * (1. - .5 * far);
   // 태양 : 심 · 번짐 · 빛살 · 가로 렌즈 빛줄
   float core = exp(-sd * 55.) * 4. + exp(-sd * 14.) * 1.2 + exp(-sd * 4.) * .35;
-  float ray = pow(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 10.) * exp(-sd * 5.) * .35;
-  float streak = exp(-abs(sp.y) * 140.) * exp(-abs(sp.x) * 1.1) * 1.1;
+  float above = smoothstep(-.005, .03, -h);                       // 지평선 위만 (빛살 · 빛줄이 땅에 안 박히게)
+  float ray = pow(.5 + .5 * sin(atan(sp.y, sp.x) * 14. + time * .05), 10.) * exp(-sd * 5.) * .3 * above;
+  float streak = exp(-abs(sp.y) * 160.) * exp(-abs(sp.x) * 1.1) * 1.;
   col += vec3(1., .78, .45) * core + vec3(1., .7, .4) * ray + vec3(.55, .85, 1.) * streak;
   // 렌즈 고스트 (태양 → 화면 가운데 반대쪽)
   vec2 ctr = vec2(A * .5, .5); vec2 dir = ctr - sun;
   for (int k = 1; k <= 3; k++) { vec2 gp = sun + dir * (.6 + .45 * float(k)); float gd = length(p - gp);
-    col += vec3(.3, .55, .9) * .05 * smoothstep(.06 + .03 * float(k), .0, gd); }
+    col += vec3(.3, .55, .9) * .05 * (1. - smoothstep(0., .06 + .03 * float(k), gd)); }
 
   col = aces(col * 1.15);
   vec2 vq = gl_FragCoord.xy / res - .5; col *= 1. - .55 * dot(vq, vq) * 1.6;   // 가장자리 어둡게
