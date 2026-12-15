@@ -56,8 +56,8 @@ void main() {
   vec2 sp = p - sun; float sd = length(sp * vec2(1., 1.6));
   if (h > 0.) {
     float ang = atan(dc.x, dc.y) * R;                             // 지평선을 따라
-    float v = 1. / (h * 9. + .045);                               // 지평선 쪽으로 짓눌림 (원근)
-    vec2 q = vec2(ang * 1.5 + time * .01, v * .32);
+    float z = 1. / (h * 6. + .05);                                // 바닥까지 거리 (지평선 쪽이 멂)
+    vec2 q = vec2((ang - sun.x) * z * .32 + time * .01, z * .55);   // 원근 : 가로도 거리만큼 넓어짐 (가까운 구름은 크게)
     float c1 = fbm(q) * .75 + fbm(q * 3.1 + 5.) * .25, c2 = fbm(q + vec2(-.06, .015)) * .75 + fbm((q + vec2(-.06, .015)) * 3.1 + 5.) * .25;
     float relief = clamp((c1 - c2) * 14. + .45, 0., 1.4);          // 구름 둔덕 : 태양 (왼쪽) 쪽 면이 밝고 반대쪽은 그늘
     float cloud = smoothstep(.38, .72, c1);
