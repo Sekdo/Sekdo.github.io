@@ -56,11 +56,12 @@ void main() {
   vec2 sp = p - sun; float sd = length(sp * vec2(1., 1.6));
   if (h > 0.) {
     float ang = atan(dc.x, dc.y) * R;                             // 지평선을 따라
-    float z = 1. / (h * 6. + .05);                                // 바닥까지 거리 (지평선 쪽이 멂)
-    vec2 q = vec2((ang - sun.x) * z * 6., z) * .5 + vec2(time * .02, 0.);   // 원근 : 바닥 가로 = 화면 가로 × 거리 (가까운 구름은 크게)
+    float w = .32 / (h + .004);                                   // 바닥 원근 : 바닥 (가로 , 깊이) = (화면 가로 , 초점) × 높이 / 지평선 아래 깊이
+    vec2 q = vec2((ang - sun.x) * w, 1.25 * w) + vec2(time * .02, 0.);
     float c1 = fbm(q) * .75 + fbm(q * 3.1 + 5.) * .25, c2 = fbm(q + vec2(-.06, .015)) * .75 + fbm((q + vec2(-.06, .015)) * 3.1 + 5.) * .25;
     float relief = clamp((c1 - c2) * 14. + .45, 0., 1.4);          // 구름 둔덕 : 태양 (왼쪽) 쪽 면이 밝고 반대쪽은 그늘
-    float cloud = smoothstep(.38, .72, c1);
+    float far2 = smoothstep(12., 45., w);                         // 지평선 바로 앞은 무늬를 흐리게 (계단 방지)
+    float cloud = mix(smoothstep(.38, .72, c1), .5, far2); relief = mix(relief, .5, far2);
     float lit = exp(-sd * 2.6) * 1.8 + exp(-sd * .9) * .45 + .07;  // 태양에 가까울수록 밝음
     float depthFade = exp(-h * 1.7);
     vec3 dark = vec3(.035, .02, .015), warm = vec3(1., .5, .18), hot = vec3(1., .82, .5);
