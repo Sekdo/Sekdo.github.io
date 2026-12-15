@@ -236,7 +236,7 @@
       const at = 250 + i * 110, k = t - t0;
       if (k < at) { done = false; if (Math.random() < .5) o.s.textContent = pool[Math.random() * pool.length | 0]; }
       else if (k < at + 90) { done = false; o.s.className = 'ch flash'; o.s.textContent = o.c; }
-      else if (o.s.className !== 'ch') o.s.className = 'ch';
+      else if (o.s.className !== 'ch') { o.s.className = 'ch'; o.s.textContent = o.c; } // 틱이 늦어 번쩍을 건너뛰어도 글자는 꼭 제자리로
     });
     if (!done) requestAnimationFrame(step);
   })(t0);
