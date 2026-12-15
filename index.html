@@ -61,7 +61,8 @@
   .panel { position: relative;
     background:
       repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
-      linear-gradient(170deg, var(--metal3), var(--metal1) 35%, var(--metal2));
+      linear-gradient(170deg, rgba(38, 45, 56, .86), rgba(27, 32, 40, .84) 35%, rgba(14, 17, 23, .9));
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
     padding: 22px 24px; }
   .panel::before { /* 위 빛줄 */ content: ""; position: absolute; left: var(--cut); right: 18%; top: 0; height: 2px;
@@ -198,31 +199,97 @@
 <footer>PREGNANT_PARK · 임신박 · USE MAP ARCHIVE</footer>
 
 <script>
-// 별 하늘 (느리게 흐르고 반짝임)
+// 우주 배경 : 성운 · 행성 (한 번 그려 둠) + 별 세 층 (천천히 흐르고 반짝임) + 가끔 별똥별
 (() => {
   const cv = document.getElementById('sky'), g = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, S = [];
-  function size() {
-    const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight;
-    cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
-    const n = Math.round(W * H / 5200);
-    S = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, z: Math.random() ** 2, p: Math.random() * 6.28}));
+  let W, H, R, S = [], bg = null, shoot = null, nextShoot = 3000;
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  function blob(c, x, y, r, col, a) {
+    const gr = c.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(${col}, ${a})`); gr.addColorStop(.45, `rgba(${col}, ${a * .45})`); gr.addColorStop(1, `rgba(${col}, 0)`);
+    c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  function frame(t) {
-    g.fillStyle = '#05070b'; g.fillRect(0, 0, W, H);
-    const neb = g.createRadialGradient(W * .7, H * .2, 0, W * .7, H * .2, Math.max(W, H) * .7);
-    neb.addColorStop(0, 'rgba(40, 70, 110, .22)'); neb.addColorStop(.5, 'rgba(60, 30, 80, .08)'); neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    g.fillStyle = neb; g.fillRect(0, 0, W, H);
-    for (const s of S) {
-      if (!still) { s.y += .05 + s.z * .35; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
-      const a = .25 + s.z * .75 * (.65 + .35 * Math.sin(t / 700 + s.p));
-      g.fillStyle = s.z > .8 ? `rgba(160, 235, 255, ${a})` : `rgba(220, 228, 240, ${a})`;
-      const r = .4 + s.z * 1.3; g.fillRect(s.x, s.y, r, r);
+  function paintBg() {
+    bg = document.createElement('canvas'); bg.width = W * R; bg.height = H * R;
+    const c = bg.getContext('2d'), rnd = rng(1207), M = Math.max(W, H);
+    c.setTransform(R, 0, 0, R, 0, 0);
+    const base = c.createLinearGradient(0, 0, 0, H); base.addColorStop(0, '#03050b'); base.addColorStop(1, '#07040f');
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+    // 성운 : 띠를 따라 흩뿌린 부드러운 빛 덩어리 (더하기)
+    c.globalCompositeOperation = 'lighter';
+    const clouds = [
+      {x0: .55, y0: -.05, x1: 1.05, y1: .55, col: '40, 110, 200', n: 70, r: .16, a: .07},  // 오른쪽 위 파랑
+      {x0: .62, y0: .05, x1: .95, y1: .4, col: '60, 200, 230', n: 40, r: .09, a: .06},    // 청록 심
+      {x0: -.05, y0: .25, x1: .45, y1: .75, col: '120, 40, 160', n: 70, r: .17, a: .06},  // 왼쪽 보라
+      {x0: .05, y0: .35, x1: .35, y1: .6, col: '200, 60, 140', n: 35, r: .08, a: .05},    // 분홍 심
+      {x0: .3, y0: .7, x1: .8, y1: 1.05, col: '210, 110, 40', n: 30, r: .12, a: .035},     // 아래 주황 (제목 색과 맞춤)
+    ];
+    for (const k of clouds) for (let i = 0; i < k.n; i++) {
+      const u = rnd(), w = Math.sin(u * Math.PI * 2) * .08;
+      const x = (k.x0 + (k.x1 - k.x0) * u + (rnd() - .5) * .14 + w) * W, y = (k.y0 + (k.y1 - k.y0) * u + (rnd() - .5) * .14 - w) * H;
+      blob(c, x, y, M * k.r * (.4 + rnd()), k.col, k.a * (.5 + rnd()));
     }
-    if (!still) requestAnimationFrame(frame);
+    // 먼지 띠 (어둡게 깎기)
+    c.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 26; i++) { const u = rnd(); blob(c, (.15 + u * .8) * W, (.2 + u * .45 + (rnd() - .5) * .2) * H, M * (.04 + rnd() * .07), '3, 4, 10', .35); }
+    // 아주 작은 별가루 (움직이지 않음)
+    const dust = Math.round(W * H / 900);
+    for (let i = 0; i < dust; i++) { c.fillStyle = `rgba(210, 220, 240, ${.08 + rnd() * .3})`; c.fillRect(rnd() * W, rnd() * H, .7, .7); }
+    // 행성 (왼쪽 아래 , 윗부분만 보임)
+    const pr = Math.min(W, H) * (W < 600 ? .55 : .62), px = W * (W < 600 ? .05 : .1), py = H + pr * .5;
+    const glow = c.createRadialGradient(px, py, pr * .95, px, py, pr * 1.35);
+    glow.addColorStop(0, 'rgba(70, 200, 255, .28)'); glow.addColorStop(1, 'rgba(70, 200, 255, 0)');
+    c.fillStyle = glow; c.fillRect(px - pr * 1.4, py - pr * 1.4, pr * 2.8, pr * 2.8);
+    c.save(); c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.clip();
+    const body = c.createRadialGradient(px + pr * .45, py - pr * .75, pr * .05, px, py, pr * 1.05);
+    body.addColorStop(0, '#3d6a86'); body.addColorStop(.35, '#1b3247'); body.addColorStop(.75, '#0a131d'); body.addColorStop(1, '#04070b');
+    c.fillStyle = body; c.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    c.globalAlpha = .12;
+    for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#8fc4dc' : '#0b1620'; c.beginPath(); c.ellipse(px, py - pr * (.2 + i * .09), pr * 1.2, pr * (.025 + rnd() * .03), -.18, 0, Math.PI * 2); c.fill(); }
+    c.globalAlpha = 1;
+    const shade = c.createLinearGradient(px - pr, py, px + pr * .6, py - pr * .9); // 밤 쪽
+    shade.addColorStop(0, 'rgba(0, 0, 0, .75)'); shade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = shade; c.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    c.restore();
+    c.lineWidth = 2; c.strokeStyle = 'rgba(140, 230, 255, .55)'; c.shadowColor = '#5fdcff'; c.shadowBlur = 18;
+    c.beginPath(); c.arc(px, py, pr, -Math.PI * .62, -Math.PI * .02); c.stroke(); c.shadowBlur = 0;
   }
-  addEventListener('resize', () => { size(); if (still) frame(0); });
+  function size() {
+    R = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * R; cv.height = H * R; g.setTransform(R, 0, 0, R, 0, 0);
+    const n = Math.round(W * H / 4200);
+    S = Array.from({length: n}, () => { const z = Math.random() ** 2.2; return {x: Math.random() * W, y: Math.random() * H, z, p: Math.random() * 6.28,
+      col: z > .85 ? (Math.random() < .5 ? '170, 230, 255' : '255, 220, 170') : '225, 232, 245'}; });
+    paintBg();
+  }
+  let last = 0;
+  function frame(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    g.drawImage(bg, 0, 0, W, H);
+    for (const s of S) {
+      if (!still) { s.x -= (.006 + s.z * .03) * dt; if (s.x < -4) { s.x = W + 4; s.y = Math.random() * H; } }
+      const a = .2 + s.z * .8 * (.6 + .4 * Math.sin(t / 650 + s.p)), r = .5 + s.z * 1.5;
+      g.fillStyle = `rgba(${s.col}, ${a})`; g.fillRect(s.x, s.y, r, r);
+      if (s.z > .93) { // 밝은 별 십자 빛
+        g.fillStyle = `rgba(${s.col}, ${a * .35})`; g.fillRect(s.x - 5, s.y + r / 2 - .4, 10 + r, .8); g.fillRect(s.x + r / 2 - .4, s.y - 5, .8, 10 + r);
+      }
+    }
+    if (!still) {
+      nextShoot -= dt;
+      if (!shoot && nextShoot < 0) { shoot = {x: W * (.3 + Math.random() * .7), y: H * Math.random() * .4, life: 0}; nextShoot = 5000 + Math.random() * 7000; }
+      if (shoot) {
+        shoot.life += dt; const k = shoot.life / 900, hx = shoot.x - shoot.life * .9, hy = shoot.y + shoot.life * .38;
+        const tl = g.createLinearGradient(hx, hy, hx + 140, hy - 59);
+        tl.addColorStop(0, `rgba(220, 245, 255, ${.9 * (1 - k)})`); tl.addColorStop(1, 'rgba(220, 245, 255, 0)');
+        g.strokeStyle = tl; g.lineWidth = 1.6; g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx + 140, hy - 59); g.stroke();
+        if (k >= 1) shoot = null;
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (still) frame(0); }, 120); });
   size(); requestAnimationFrame(frame);
 })();
 
