@@ -23,7 +23,7 @@
     overflow-x: hidden;
   }
   #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
-  #bh { --s: min(80vmin, 820px); position: fixed; z-index: -2; pointer-events: none; width: var(--s); height: var(--s); top: calc(var(--s) * -0.36); right: calc(var(--s) * -0.34); }
+  #bh { --s: min(72vmin, 780px); position: fixed; z-index: -2; pointer-events: none; width: var(--s); height: var(--s); top: calc(var(--s) * -0.2); right: calc(var(--s) * -0.36); filter: drop-shadow(0 0 22px rgba(255, 150, 60, .35)); }
   @media (max-width: 560px) { #bh { --s: 96vw; top: -30vw; right: -38vw; } }
   .vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 90% 70% at 50% 35%, transparent 40%, rgba(0, 0, 0, .75) 100%); }
@@ -325,18 +325,18 @@ vec4 disk(vec3 p, vec3 dir) {
   float c = cos(ang), s = sin(ang); vec2 q = mat2(c, -s, s, c) * p.xz;
   float n = fbm(q * 1.4), rings = .5 + .5 * sin(r * 6.5 + n * 5.);
   float d = smoothstep(0., .06, t) * smoothstep(1., .45, t) * (.3 + .7 * n) * (.65 + .35 * rings);
-  vec3 hot = vec3(1., .95, .85), mid = vec3(1., .6, .22), cool = vec3(.8, .22, .05);
+  vec3 hot = vec3(1., .88, .62), mid = vec3(1., .52, .14), cool = vec3(.75, .16, .03);
   vec3 col = t < .35 ? mix(hot, mid, t / .35) : mix(mid, cool, (t - .35) / .65);
-  float b = 2.4 * pow(1. - t, 1.7) + .12;
+  float b = 3.4 * pow(1. - t, 1.5) + .18;
   vec3 v = normalize(vec3(-p.z, 0., p.x));             // 원반이 도는 쪽
   float dop = 1. + .55 * dot(v, -dir);                 // 다가오는 쪽이 더 밝음
   b *= pow(max(dop, .25), 3.);
-  return vec4(col * b, clamp(d * 1.25, 0., 1.));
+  return vec4(col * b, clamp(d * 1.5, 0., 1.));
 }
 void main() {
   vec2 uv = (gl_FragCoord.xy - .5 * res) / res.y;
   float rl = -.22; uv = mat2(cos(rl), -sin(rl), sin(rl), cos(rl)) * uv; // 살짝 기울임
-  vec3 cam = vec3(0., 1.5, -21.), fw = normalize(-cam), rt = normalize(cross(vec3(0., 1., 0.), fw)), up = cross(fw, rt);
+  vec3 cam = vec3(0., 1.9, -21.), fw = normalize(-cam), rt = normalize(cross(vec3(0., 1., 0.), fw)), up = cross(fw, rt);
   vec3 pos = cam, vel = normalize(fw + (uv.x * rt + uv.y * up) * 1.05);
   vec3 hv = cross(pos, vel); float h2 = dot(hv, hv);
   vec3 acc = vec3(0.); float al = 0.;
@@ -355,7 +355,7 @@ void main() {
     pos = np;
     if (r > 45. && dot(pos, vel) > 0.) break;
   }
-  acc = 1. - exp(-acc * 1.35);                         // 밝기 눌러 담기
+  acc = 1. - exp(-acc * 1.1);                         // 밝기 눌러 담기
   float e = smoothstep(.5, .44, length((gl_FragCoord.xy - .5 * res) / res.y)); // 네모 가장자리 감춤
   gl_FragColor = vec4(acc, al) * e;
 }`;
