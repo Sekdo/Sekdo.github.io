@@ -107,6 +107,12 @@
   .btn svg { width: 18px; height: 18px; }
   @keyframes sweep { to { left: 120%; } }
 
+  /* ---------- 섹디터 ---------- */
+  .edt { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px; align-items: center; }
+  .edt-pic img { display: block; width: 100%; height: auto; border: 1px solid rgba(120, 220, 255, .25); border-radius: 4px; }
+  .edt h2 { margin-top: 6px; } .edt p { margin: 8px 0 0; color: var(--dim); word-break: keep-all; }
+  @media (max-width: 680px) { .edt { grid-template-columns: minmax(0, 1fr); } }
+
   /* ---------- 설치 안내 ---------- */
   .guide { margin-top: 26px; }
   .guide h3 { margin: 2px 0 14px; font-size: 1.05rem; }
@@ -184,6 +190,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>맵 받기</a>
     </div></div></div>
   </div>
+
+  <div class="sec" id="editor" style="margin-top:34px"><span>MAP EDITOR</span></div>
+  <div class="frame rise d3"><div class="edge"><div class="panel card edt">
+    <i class="rivet tr"></i><i class="rivet bl"></i>
+    <a class="edt-pic" href="editor/"><img src="editor/img/hero.webp" width="1600" height="950" alt="섹디터로 맵을 여는 화면" loading="lazy"></a>
+    <div>
+      <div class="tag">SEK EDITOR</div>
+      <h2>섹디터</h2>
+      <p>스타크래프트 리마스터 유즈맵 편집기. 지형 · 유닛 · DatEdit · TEP 트리거 · EUD 빌드를 한 창에서 합니다.</p>
+      <a class="btn" href="editor/">기능 보기</a>
+    </div>
+  </div></div></div>
 
   <div class="frame guide rise d3"><div class="edge"><div class="panel">
     <i class="rivet tr"></i><i class="rivet bl"></i>
