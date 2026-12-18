@@ -97,6 +97,7 @@
   .lv li.rb[style] { -webkit-text-fill-color: transparent; background-color: transparent; background-image: linear-gradient(90deg, #f43a2a, #f8961e, #e0e04a, #3ce060, #22dcf6, #6a7af0, #b46ad0); -webkit-background-clip: text; background-clip: text; color: transparent; border-color: #b46ad0; }
   .lv li.rb i { color: var(--faint); -webkit-text-fill-color: var(--faint); }
   .lv li.hid { border-style: dashed; color: var(--dim); }
+  .lv li.hid[style] { border-style: dashed; color: var(--c); }
   .feat li b { color: var(--ink); }
   .lv .fxn { font-weight: 500; color: var(--faint); margin-left: 6px; font-size: .8rem; }
   .lv li .fx span { transition: none; }
@@ -186,12 +187,13 @@
           <div><dt>파일 크기</dt><dd>63.4 MB</dd></div>
         </dl>
         <div class="lv">
-          <h4>난이도 4단계</h4>
-          <ol><li style="--c:#e0e04a" data-fx="N" data-col="3" data-pair="23">Normal</li><li style="--c:#f43a2a" data-fx="H" data-col="8" data-pair="27">Hard</li><li style="--c:#b46ad0" data-fx="L" data-col="16" data-pair="30">Lunatic</li><li style="--c:#22dcf6" data-fx="U" data-col="31" data-pair="14">Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
+          <h4>난이도 4단계 + 히든</h4>
+          <ol><li style="--c:#e0e04a" data-fx="N" data-col="3" data-pair="23">Normal</li><li style="--c:#f43a2a" data-fx="H" data-col="8" data-pair="27">Hard</li><li style="--c:#b46ad0" data-fx="L" data-col="16" data-pair="30">Lunatic</li><li style="--c:#22dcf6" data-fx="U" data-col="31" data-pair="14">Unspeakable</li><li class="hid" style="--c:#f4423a" data-fx="Z" data-col="6" data-pair="27">頂點<i>정점 · 히든</i></li></ol>
         </div>
         <div class="feat">
           <h4>특징</h4>
           <ul>
+            <li><b>히든 난이도 頂點(정점)</b> : Unspeakable보다 위의 숨은 난이도. 중간보스가 더 강해지고 데스카운트 제한은 525 (혼자 700)</li>
             <li><b>개별 건작</b> : 건작을 부순 사람에게만 그 건작 유닛이 보입니다</li>
             <li><b>데스카운트 제한</b> : 마린이 정해진 수 이상 죽으면 패배 (여럿이면 Hard 300 · Lunatic 400 · Unspeakable 450)</li>
             <li>맨 아래에서 위로 진영을 하나씩 뚫고 올라가 최종보스까지</li>
@@ -295,8 +297,8 @@ document.querySelectorAll('.gal').forEach(g => {
 });
 (() => {
   // BabyMon 난이도 이름 효과 : 맵의 DifNameFX.lua 와 같은 식 (1프레임 = 1/24초)
-  const PAL = {3: '#dcdc3c', 4: '#ffffff', 5: '#848484', 7: '#10fc18', 8: '#f40404', 14: '#2c64e8', 16: '#a050c0', 17: '#f88c14', 23: '#fcfc38', 27: '#ecb4a8', 29: '#74a47c', 30: '#9090c8', 31: '#00e4fc'};
-  const CYC = {B: 48, G: 24, D: 48, BC: 48, FA: 84, N: 60, H: 30, L: 72, U: 60}, RB = [8, 17, 23, 7, 31, 14, 16];
+  const PAL = {6: '#e02020', 3: '#dcdc3c', 4: '#ffffff', 5: '#848484', 7: '#10fc18', 8: '#f40404', 14: '#2c64e8', 16: '#a050c0', 17: '#f88c14', 23: '#fcfc38', 27: '#ecb4a8', 29: '#74a47c', 30: '#9090c8', 31: '#00e4fc'};
+  const CYC = {B: 48, G: 24, D: 48, BC: 48, FA: 84, N: 60, H: 30, L: 72, U: 60, Z: 48}, RB = [8, 17, 23, 7, 31, 14, 16];
   const rnd = (a, b) => { let x = (a * 7919 + b * 104729 + 12345) % 2147483647; x = (x * 48271) % 2147483647; x = (x * 48271) % 2147483647; return x / 2147483647; };
   const F = {};
   F.B = (s, i, W, d) => { const v = Math.sin(s * 2 * Math.PI / 48 - i * .55); return v > .45 ? 4 : v > -.35 ? d.col : d.pair; };
@@ -314,6 +316,7 @@ document.querySelectorAll('.gal').forEach(g => {
   F.H = (s, i, W, d) => s < 2 || (s >= 6 && s < 8) ? 4 : s < 5 || (s >= 8 && s < 12) ? d.pair : d.col;
   F.L = (s, i, W, d) => { const v = Math.sin(s * 2 * Math.PI / 72 - i * .35); return v > .55 ? d.pair : d.col; };
   F.U = (s, i, W, d) => { if (s >= 44 && s < 52) { const r = rnd(i + 3, s + 7); return r < .25 ? 4 : r < .45 ? 14 : r < .55 ? 5 : d.col; } return rnd(i, Math.floor(s / 3)) < .06 ? d.pair : d.col; };
+  F.Z = (s, i, W, d) => s < 3 ? 4 : s < 7 ? d.pair : (s >= 24 && s < 26) ? 4 : i === 0 ? 6 : 8;
   const L = [...document.querySelectorAll('.lv li[data-fx]')].map(li => {
     const t = li.firstChild, w = document.createElement('span'); w.className = 'fx';
     const S = [...t.textContent].map(ch => { const e = document.createElement('span'); e.textContent = ch; w.append(e); return e; });
