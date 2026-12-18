@@ -98,6 +98,7 @@
   .lv li.rb i { color: var(--faint); -webkit-text-fill-color: var(--faint); }
   .lv li.hid { border-style: dashed; color: var(--dim); }
   .feat li b { color: var(--ink); }
+  .feat .new { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .04em; color: var(--on); background: var(--lime); border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
   .feat { margin-top: 20px; } .feat ul { display: grid; gap: 7px; }
   .feat li { position: relative; padding-left: 18px; color: #cfd2d4; font-size: .96rem; }
   .feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); }
@@ -192,8 +193,7 @@
             <li><b>개별 건작</b> : 건작을 부순 사람에게만 그 건작 유닛이 보입니다</li>
             <li><b>데스카운트 제한</b> : 마린이 정해진 수 이상 죽으면 패배 (여럿이면 Hard 300 · Lunatic 400 · Unspeakable 450)</li>
             <li>맨 아래에서 위로 진영을 하나씩 뚫고 올라가 최종보스까지</li>
-            <li>광산에 일반 마린을 넣으면 영웅 마린 (10,000원)으로 바뀝니다</li>
-            <li>채팅으로 인구 기부 (<code>@색 인구</code>, 4인 이상)</li>
+            <li><b>인구 기부</b> <span class="new">NEW</span> : 채팅으로 다른 사람에게 인구를 줄 수 있습니다 (<code>@색 인구</code>, 4인 이상)</li>
             <li>혼자 Lunatic 이상을 고르면 처음부터 공격력 1.5배</li>
           </ul>
         </div>
