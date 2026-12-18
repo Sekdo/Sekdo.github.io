@@ -166,12 +166,6 @@
   .req div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
   .req div:last-child { border-bottom: 1px solid var(--line); }
   .req dt { font-weight: 650; } .req dd { margin: 0; color: var(--dim); }
-  .state { margin-top: 40px; background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; }
-  .state h3 { display: flex; align-items: center; gap: 10px; }
-  .state ul { display: grid; gap: 10px; margin-top: 14px; color: var(--dim); font-size: .95rem; }
-  .state li { padding-left: 22px; position: relative; }
-  .state li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
-  .state li.ok::before { background: var(--lime); }
 
   footer { border-top: 1px solid var(--line); padding-block: 48px 64px; color: var(--faint); font-size: .9rem; }
   footer .wrap { display: grid; gap: 12px; }
@@ -445,13 +439,6 @@
           <div><dt>있으면 좋은 것</dt><dd>트리거를 글로 짤 때 VS Code</dd></div>
           <div><dt>윈도우 경고</dt><dd>코드 서명이 없어서 처음 켤 때 「Windows의 PC 보호」 창이 뜰 수 있습니다. 「추가 정보」 → 「실행」 을 누르면 켜집니다.</dd></div>
         </dl>
-        <div class="state">
-          <h3>게임에서 확인한 것과 남은 것</h3>
-          <ul>
-            <li class="ok">빌드한 맵이 게임에서 문제없이 도는 것을 확인했습니다. 그래도 작업하던 맵은 따로 복사해 두고 쓰세요.</li>
-            <li>아직 게임에서 확인하지 않은 것 : 인지 사거리를 몸 가장자리부터 재는지, 플러그인 창, 체력이 아주 높은 유닛의 보정, 연결한 e2s 값을 맵 설정과의 차이로 넣는 것, 애드온 잇기, 꺼진 문 · 함정.</li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
