@@ -219,6 +219,17 @@
   footer .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
   footer .top a { color: var(--dim); }
 
+  .aig { margin-top: clamp(48px, 7vw, 80px); }
+  .aig > h3 { font-size: 1.3rem; } .aig > p { color: var(--dim); margin-top: 4px; }
+  .aig ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; counter-reset: a; }
+  .aig li { background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .aig li .shot { background: #000; border-bottom: 1px solid var(--line); aspect-ratio: 660 / 340; overflow: hidden; }
+  .aig li .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .aig li .tx { padding: 18px 20px 22px; }
+  .aig li b { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+  .aig li b::before { counter-increment: a; content: counter(a); display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: var(--on); font-weight: 800; font-size: .9rem; }
+  .aig li p { color: var(--dim); font-size: .95rem; margin-top: 8px; }
+  .aig .by { margin-top: 16px; color: var(--dim); font-size: .95rem; } .aig .by a { color: var(--lime2); }
   @media (max-width: 980px) {
     nav .links a:not(.keep) { display: none; }
     .one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .one .to { grid-column: 1 / -1; }
@@ -230,6 +241,7 @@
     .tabs button[aria-selected="true"] { background: var(--lime); border-color: var(--lime); } .tabs button[aria-selected="true"] b { color: var(--on); }
     .panel h3 { display: block; }
     .split, .split.pc, .ai, .dl { grid-template-columns: minmax(0, 1fr); }
+    .aig ol { grid-template-columns: minmax(0, 1fr); }
     .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li.wide { grid-column: 1 / -1; }
@@ -425,6 +437,16 @@
       <p class="bot cd"><code>SH_Star = CS_FillPathHX2(CSMakeStar(5, 108, 330, 36, …), 1, 40, 34)</code></p>
       <p class="ask">모양이 맞으면 <i>lua에 저장</i><i>복사</i></p>
     </div>
+  </div>
+  <div class="wrap aig">
+    <h3>AI 연결하기</h3>
+    <p>Claude 또는 ChatGPT 구독이 있으면 API 키 없이 씁니다.</p>
+    <ol>
+      <li><div class="shot"><img loading="lazy" src="img/ai_1.webp" width="600" height="340" alt="오른쪽 AI 탭에 ‘Claude 구독으로 여기서 대화하기’ 버튼이 있는 화면"></div><div class="tx"><b>편집기 안에서 대화</b><p>오른쪽 ‘AI’ 탭에서 ‘Claude 구독으로 여기서 대화하기’를 누릅니다. 처음 한 번만 브라우저에서 로그인하면 됩니다. 이 PC에 Claude 앱이나 Claude Code가 설치되어 있어야 합니다.</p></div></li>
+      <li><div class="shot"><img loading="lazy" src="img/ai_2.webp" width="660" height="340" alt="맨 위 오른쪽 Codex를 누르자 열린 창. ‘외부 AI 허용’ 체크와 ‘Codex 연결하기’ 버튼"></div><div class="tx"><b>Claude 앱 · Codex에서 쓰기</b><p>맨 위 오른쪽 ‘Claude’ 또는 ‘Codex’를 누르고 ‘연결하기’를 누릅니다. 편집기가 자동으로 등록하고 앱을 열어 주니, 앱에서 <kbd>Enter</kbd>만 누르면 됩니다.</p></div></li>
+      <li><div class="shot"><img loading="lazy" src="img/ai_3.webp" width="660" height="340" alt="맨 위 Claude 옆에 초록 점이 켜지고 ‘Claude Code 연결됨’이라고 보이는 화면"></div><div class="tx"><b>연결 확인</b><p>연결되면 이름 옆에 초록 점이 켜집니다. ‘외부 AI 허용’이 켜져 있어야 맵을 보고 고칠 수 있고, 맵을 바꾸기 전에는 편집기에 확인 창이 뜹니다.</p></div></li>
+    </ol>
+    <p class="by">버튼으로 안 될 때는 ‘연동’ → ‘외부 AI 연결’에 있는 텍스트를 Claude Code · Claude 앱 · Codex 설정에 직접 넣습니다. <a href="img/ai_mcp.webp" target="_blank" rel="noopener">화면 보기</a></p>
   </div>
 </section>
 
