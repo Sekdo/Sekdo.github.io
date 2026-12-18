@@ -140,6 +140,16 @@
   .diffs li { background: var(--pan); }
   .tag { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--lime); border: 1px solid rgb(201 220 85 / .4); border-radius: 99px; padding: 0 8px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; }
 
+  /* 시작하기 · 만든 맵 · 만든 사람 */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; counter-reset: s; }
+  .steps li { position: relative; background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; }
+  .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--on); font-weight: 800; margin-bottom: 16px; }
+  .steps b { display: block; font-size: 1.1rem; } .steps p { color: var(--dim); font-size: .95rem; margin-top: 6px; }
+  .mapcard { text-decoration: none; display: block; } .mapcard:hover .shot { border-color: var(--lime); } .mapcard:hover .go { color: var(--lime2); }
+  .maps figcaption .go { display: block; margin-top: 2px; color: var(--lime); font-weight: 600; font-size: .88rem; } .maps figcaption .go.dim { color: var(--faint); font-weight: 500; }
+  .by { margin-top: 14px; color: var(--faint); font-size: .95rem; } .by b { color: var(--lime); font-weight: 650; }
+  .btn small { font-size: .78rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: rgb(20 23 10 / .14); margin-left: 2px; }
+
   /* 그 밖에 */
   .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 48px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
   .more li { background: var(--bg); padding: 24px 22px 26px; }
@@ -186,6 +196,7 @@
     .split, .split.pc, .ai, .dl { grid-template-columns: minmax(0, 1fr); }
     .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .wrap { width: min(var(--wrap), 100% - 32px); }
@@ -204,7 +215,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28">섹디터 <small>SEK Editor</small></a>
     <div class="links">
-      <a href="#diff">다른 점</a><a href="#tour">기능</a><a href="#build">빌드</a><a href="#ai">AI</a><a href="#maps">화면</a><a class="keep" href="../">맵 저장소</a><a class="keep get" href="#download">내려받기</a>
+      <a href="#diff">다른 점</a><a href="#tour">기능</a><a href="#maps">만든 맵</a><a href="#start">시작하기</a><a class="keep" href="../">맵 저장소</a><a class="keep get" href="#download">받기</a>
     </div>
   </div>
 </nav>
@@ -215,8 +226,9 @@
       <span class="chip"><b>0.1.0</b> 스타크래프트 리마스터 유즈맵 편집기</span>
       <h1>맵 편집부터 <em>EUD 빌드</em>까지<br>한 창에서</h1>
       <p class="lead">지형을 칠하고 유닛을 놓고, DatEdit 값을 고치고, TEP lua 트리거를 넣어 게임에 넣을 맵으로 빌드합니다. 프로그램을 여러 개 오갈 필요가 없습니다.</p>
+      <p class="by">마린키우기 세로2 · BabyMon 을 만든 <b>Pregnant_Park</b> 이 직접 쓰려고 만든 편집기입니다.</p>
       <div class="act">
-        <a class="btn pri" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>내려받기</a>
+        <a class="btn pri" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Windows 용 받기<small>0.1.0</small></a>
         <a class="btn" href="#tour">기능 둘러보기</a>
       </div>
       <div class="meta"><span>Windows 10 · 11 (64비트)</span><span>설치 없이 exe 하나</span><span>빌드 도구 포함</span></div>
@@ -400,14 +412,14 @@
 <section id="maps" style="background:var(--deep)">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">화면</span>
-      <h2>실제 맵으로 만들고 있습니다</h2>
-      <p class="lead">마린키우기 세 맵을 섹디터로 작업하면서 고치고 있습니다.</p>
+      <span class="eyebrow">만든 맵</span>
+      <h2>섹디터로 만들고 있는 맵</h2>
+      <p class="lead">직접 만드는 마린키우기 세 맵을 섹디터로 작업하고 있습니다. 세로2 와 BabyMon 은 맵 저장소에서 받을 수 있습니다.</p>
     </div>
     <div class="maps">
-      <figure><div class="shot"><img loading="lazy" src="img/map_mi.webp" width="1304" height="804" alt="마린키우기 I 의 네모난 기지를 연 화면"></div><figcaption><b>마린키우기 I</b>192 × 192 · Ice</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/map_l2.webp" width="1304" height="804" alt="마린키우기 세로2 의 위쪽 기지를 연 화면"></div><figcaption><b>마린키우기 세로2</b>64 × 256 · Space Platform</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/map_bm.webp" width="1304" height="804" alt="마린키우기 BabyMon 의 둥근 발판이 늘어선 곳을 연 화면"></div><figcaption><b>마린키우기 BabyMon</b>192 × 192 · Installation</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="img/map_mi.webp" width="1304" height="804" alt="마린키우기 I 의 네모난 기지를 연 화면"></div><figcaption><b>마린키우기 I</b>192 × 192 · Ice<span class="go dim">만드는 중</span></figcaption></figure>
+      <a class="mapcard" href="../#maps"><figure><div class="shot"><img loading="lazy" src="img/map_l2.webp" width="1304" height="804" alt="마린키우기 세로2 의 위쪽 기지를 연 화면"></div><figcaption><b>마린키우기 세로2</b>64 × 256 · Space Platform<span class="go">맵 저장소에서 받기 →</span></figcaption></figure></a>
+      <a class="mapcard" href="../#maps"><figure><div class="shot"><img loading="lazy" src="img/map_bm.webp" width="1304" height="804" alt="마린키우기 BabyMon 의 둥근 발판이 늘어선 곳을 연 화면"></div><figcaption><b>마린키우기 BabyMon</b>192 × 192 · Installation<span class="go">맵 저장소에서 받기 →</span></figcaption></figure></a>
     </div>
     <div class="head" style="margin-top:clamp(56px,7vw,88px)">
       <h3>테마 여섯 가지</h3>
@@ -427,7 +439,7 @@
   <div class="wrap">
     <div class="dl">
       <div class="card">
-        <h2>내려받기</h2>
+        <h2>받기</h2>
         <p>설치 과정 없이 exe 파일 하나로 켭니다. 처음 켜면 스타크래프트 폴더를 저절로 찾습니다.</p>
         <div class="soon">공개 준비 중입니다</div>
         <small>버전 0.1.0 · Windows 10 · 11 (64비트)</small>
@@ -441,6 +453,20 @@
         </dl>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">시작하기</span>
+      <h2>세 단계면 됩니다</h2>
+    </div>
+    <ol class="steps">
+      <li><b>exe 를 켭니다</b><p>설치할 것이 없습니다. 처음 켤 때 윈도우 경고가 뜨면 「추가 정보」 → 「실행」 을 누르세요.</p></li>
+      <li><b>스타크래프트 폴더를 확인합니다</b><p>설치된 리마스터를 저절로 찾아 보여 줍니다. 못 찾았을 때만 한 번 고르면 됩니다.</p></li>
+      <li><b>맵을 열고 <kbd>Ctrl</kbd> + <kbd>B</kbd></b><p>쓰던 lua 폴더와 e3s · e2s 는 「파일」 탭 → 파일 연결로 이어 줍니다. 빌드하면 게임에 넣을 맵이 나옵니다.</p></li>
+    </ol>
   </div>
 </section>
 </main>
