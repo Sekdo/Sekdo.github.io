@@ -1,9 +1,16 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "date": "2026-12-18",
-  "url": "",
-  "sha256": "",
-  "size": 0,
-  "notes": [],
+  "url": "https://github.com/Sekdo/SEK-Editor-Release/releases/download/v0.1.1-beta/SEK_Editor_0.1.1_beta.exe",
+  "sha256": "8df19b109d177a61505bd297f2f6008f7a26a0211297b955d4d66514f201f5c8",
+  "size": 31059968,
+  "notes": [
+    "사운드 편집기 (맵 안 WAV · OGG 편집 , 배경 음악 만들기)",
+    "원형 · 정다각형 로케이션",
+    "썸네일 편집기 · 그림 → CGRP · 지형 변형",
+    "MSQC 규칙 편집",
+    "큰 창 옆 AI",
+    "맵을 처음 열 때 그림 읽기가 오래 걸리던 것 고침"
+  ],
   "page": "https://sekdo.github.io/editor/#download"
 }
