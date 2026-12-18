@@ -187,7 +187,7 @@
         </dl>
         <div class="lv">
           <h4>난이도 4단계</h4>
-          <ol><li style="--c:#e0e04a">Normal</li><li style="--c:#f43a2a">Hard</li><li style="--c:#b46ad0">Lunatic</li><li style="--c:#22dcf6">Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
+          <ol><li style="--c:#e0e04a" data-fx="N" data-col="3" data-pair="23">Normal</li><li style="--c:#f43a2a" data-fx="H" data-col="8" data-pair="27">Hard</li><li style="--c:#b46ad0" data-fx="L" data-col="16" data-pair="30">Lunatic</li><li style="--c:#22dcf6" data-fx="U" data-col="31" data-pair="14">Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
         </div>
         <div class="feat">
           <h4>특징</h4>
@@ -280,7 +280,7 @@
 
 <footer>
   <div class="wrap">
-    <p><b>만든 이</b>Pregnant_Park · 임신박</p>
+    <p><b>Developer</b>Pregnant_Park · 임신박</p>
     <p>StarCraft와 StarCraft: Remastered는 Blizzard Entertainment의 상표이며, 이 사이트는 Blizzard와 관련이 없습니다.</p>
   </div>
 </footer>
@@ -296,7 +296,7 @@ document.querySelectorAll('.gal').forEach(g => {
 (() => {
   // BabyMon 난이도 이름 효과 : 맵의 DifNameFX.lua 와 같은 식 (1프레임 = 1/24초)
   const PAL = {3: '#dcdc3c', 4: '#ffffff', 5: '#848484', 7: '#10fc18', 8: '#f40404', 14: '#2c64e8', 16: '#a050c0', 17: '#f88c14', 23: '#fcfc38', 27: '#ecb4a8', 29: '#74a47c', 30: '#9090c8', 31: '#00e4fc'};
-  const CYC = {B: 48, G: 24, D: 48, BC: 48, FA: 84}, RB = [8, 17, 23, 7, 31, 14, 16];
+  const CYC = {B: 48, G: 24, D: 48, BC: 48, FA: 84, N: 60, H: 30, L: 72, U: 60}, RB = [8, 17, 23, 7, 31, 14, 16];
   const rnd = (a, b) => { let x = (a * 7919 + b * 104729 + 12345) % 2147483647; x = (x * 48271) % 2147483647; x = (x * 48271) % 2147483647; return x / 2147483647; };
   const F = {};
   F.B = (s, i, W, d) => { const v = Math.sin(s * 2 * Math.PI / 48 - i * .55); return v > .45 ? 4 : v > -.35 ? d.col : d.pair; };
@@ -309,6 +309,11 @@ document.querySelectorAll('.gal').forEach(g => {
   F.C = (s, i, W, d) => { for (let k = 0; k < 4; k++) { const t0 = Math.floor(rnd(k, 7) * 48), p = Math.floor(rnd(k, 11) * W), dt = (s - t0 + 48) % 48; if (p === i && dt < 2) return 4; if (p === i && dt < 4) return 23; } return d.col; };
   F.BC = (s, i, W, d) => { const v = F.C(s, i, W, d); return v !== d.col ? v : F.B(s, i, W, d); };
   F.FA = (s, i, W, d) => { if (s >= 60 && s < 66) { const r = rnd(i + 1, s + 101); return r < .18 ? 8 : r < .34 ? 31 : r < .42 ? 4 : d.col; } return RB[(i + Math.floor(s / 2)) % 7]; };
+  // 세로2 (게임에는 없는 홈페이지 효과) : Normal 반짝 지나가기 , Hard 심장 박동 , Lunatic 달빛 숨쉬기 , Unspeakable 노이즈
+  F.N = (s, i, W, d) => { const p = s * (W + 6) / 60 - 3; return Math.abs(i - p) < .6 ? 4 : Math.abs(i - p) < 1.6 ? d.pair : d.col; };
+  F.H = (s, i, W, d) => s < 2 || (s >= 6 && s < 8) ? 4 : s < 5 || (s >= 8 && s < 12) ? d.pair : d.col;
+  F.L = (s, i, W, d) => { const v = Math.sin(s * 2 * Math.PI / 72 - i * .35); return v > .55 ? d.pair : d.col; };
+  F.U = (s, i, W, d) => { if (s >= 44 && s < 52) { const r = rnd(i + 3, s + 7); return r < .25 ? 4 : r < .45 ? 14 : r < .55 ? 5 : d.col; } return rnd(i, Math.floor(s / 3)) < .06 ? d.pair : d.col; };
   const L = [...document.querySelectorAll('.lv li[data-fx]')].map(li => {
     const t = li.firstChild, w = document.createElement('span'); w.className = 'fx';
     const S = [...t.textContent].map(ch => { const e = document.createElement('span'); e.textContent = ch; w.append(e); return e; });
