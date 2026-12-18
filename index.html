@@ -3,249 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StarCraft Use Map Archive · Pregnant_Park (임신박)</title>
-<meta name="description" content="StarCraft : Remastered 유즈맵 저장소 (Pregnant_Park · 임신박) · 세로2 · BabyMon 맵 받는 곳">
+<title>임신박 맵 저장소 · 마린키우기 유즈맵</title>
+<meta name="description" content="스타크래프트 리마스터 마린키우기 유즈맵 저장소 (Pregnant_Park · 임신박). 마린키우기 세로2 · BabyMon 다운로드, 마린키우기 I 출시 예정.">
+<meta property="og:title" content="임신박 맵 저장소 · 마린키우기 유즈맵">
+<meta property="og:description" content="마린키우기 세로2 · BabyMon 다운로드, 마린키우기 I 출시 예정.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sekdo.github.io/">
+<meta property="og:image" content="https://sekdo.github.io/img/bm2.webp">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="editor/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --bg: #05070b;
-    --metal1: #1b2028; --metal2: #0e1117; --metal3: #262d38;
-    --edge: #3a4656; --edge-hi: #6f8197;
-    --cyan: #31e1ff; --cyan-dim: rgba(49, 225, 255, .28);
-    --amber: #ffb347; --amber-hi: #ffd88a; --amber-deep: #c96a12;
-    --text: #e8eef5; --dim: #a3afbf;
-    --cut: 14px;
+    color-scheme: dark;
+    --bg: #111214; --deep: #0b0c0d; --pan: #191a1d; --pan2: #212226; --line: #2b2d31; --line2: #3a3c42;
+    --ink: #eceee8; --dim: #a2a5a9; --faint: #6f7276;
+    --lime: #c9dc55; --lime2: #e1ef86; --on: #14170a;
+    --wrap: 1180px; --r: 12px;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.6;
-    overflow-x: hidden;
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+  section { padding-block: clamp(64px, 9vw, 120px); }
+  .eyebrow { display: inline-block; font-size: .82rem; font-weight: 600; letter-spacing: .08em; color: var(--lime); }
+  h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.22; font-weight: 700; letter-spacing: -.025em; margin-top: 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; font-weight: 650; line-height: 1.4; }
+  .lead { color: var(--dim); font-size: 1.06rem; max-width: 60ch; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 10px; font-weight: 650; text-decoration: none; border: 1px solid var(--line2); background: var(--pan); transition: background .15s, border-color .15s; }
+  .btn:hover { background: var(--pan2); border-color: #50535a; }
+  .btn.pri { background: var(--lime); color: var(--on); border-color: var(--lime); }
+  .btn.pri:hover { background: var(--lime2); border-color: var(--lime2); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn small { font-size: .8rem; font-weight: 600; opacity: .75; }
+
+  /* 메뉴 */
+  nav { position: sticky; top: 0; z-index: 10; background: rgb(17 18 20 / .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+  .brand { display: flex; align-items: baseline; gap: 8px; font-weight: 750; text-decoration: none; letter-spacing: -.01em; flex: none; }
+  .brand small { font-weight: 500; color: var(--faint); font-size: .82rem; }
+  nav .links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+  nav .links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--dim); text-decoration: none; font-size: .94rem; border-radius: 8px; white-space: nowrap; }
+  nav .links a:hover { color: var(--ink); background: var(--pan); }
+  nav .links a.get { color: var(--on); background: var(--lime); font-weight: 650; margin-left: 8px; padding: 0 16px; }
+  nav .links a.get:hover { background: var(--lime2); }
+
+  /* 첫 화면 */
+  .hero { position: relative; padding-block: clamp(96px, 14vw, 176px) clamp(56px, 8vw, 96px); isolation: isolate; overflow: clip; }
+  .hero .bg { position: absolute; inset: 0; z-index: -2; }
+  .hero .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 12 13 / .95) 0%, rgb(11 12 13 / .8) 45%, rgb(11 12 13 / .35) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 40%); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 99px; background: rgb(25 26 29 / .8); font-size: .88rem; color: var(--dim); }
+  .chip b { color: var(--lime); font-weight: 650; }
+  h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.045em; margin-top: 20px; max-width: 13em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--lime); }
+  .hero .lead { font-size: clamp(1.04rem, 1.6vw, 1.18rem); max-width: 34em; color: #c3c6c9; }
+  .act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 44px; }
+  .stats div { border-left: 2px solid var(--lime); padding-left: 14px; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  .stats span { color: var(--dim); font-size: .9rem; }
+
+  /* 맵 */
+  .map { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 52px); align-items: start; margin-top: clamp(40px, 5vw, 64px); padding: clamp(18px, 2.4vw, 28px); background: var(--pan); border: 1px solid var(--line); border-radius: 18px; }
+  .map + .map { margin-top: 24px; }
+  .gal .main { border-radius: 12px; overflow: hidden; border: 1px solid var(--line2); background: #000; aspect-ratio: 1280 / 560; }
+  .gal .main img { width: 100%; height: 100%; object-fit: cover; }
+  .gal .th { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .gal .th button { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 8px; overflow: hidden; border: 2px solid transparent; aspect-ratio: 1280 / 560; background: #000; opacity: .6; transition: opacity .15s, border-color .15s; }
+  .gal .th button img { width: 100%; height: 100%; object-fit: cover; }
+  .gal .th button:hover { opacity: .9; } .gal .th button[aria-pressed="true"] { border-color: var(--lime); opacity: 1; }
+  .gal .th button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .credit { margin-top: 10px; font-size: .82rem; color: var(--faint); }
+  .credit a { color: var(--dim); }
+  .info .tag { display: inline-block; font: 600 .78rem "Cascadia Mono", Consolas, monospace; color: var(--faint); letter-spacing: .06em; }
+  .info h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 750; letter-spacing: -.02em; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .info h3 small { font-size: .9rem; font-weight: 650; color: var(--on); background: var(--lime); border-radius: 99px; padding: 1px 10px; letter-spacing: 0; }
+  .info h3 small.soon { background: var(--pan2); color: var(--dim); border: 1px solid var(--line2); }
+  .info > p { color: var(--dim); margin-top: 10px; }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 20px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .meta div { background: var(--bg); padding: 10px 14px; }
+  .meta dt { font-size: .8rem; color: var(--faint); } .meta dd { font-weight: 600; }
+  .lv { margin-top: 20px; } .lv h4, .feat h4 { margin: 0 0 8px; font-size: .86rem; color: var(--faint); font-weight: 600; }
+  .lv ol { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lv li { font-size: .86rem; padding: 4px 11px; border-radius: 99px; background: var(--pan2); border: 1px solid var(--line2); }
+  .lv li i { font-style: normal; color: var(--faint); margin-left: 4px; }
+  .lv li.hid { border-style: dashed; color: var(--dim); }
+  .feat { margin-top: 20px; } .feat ul { display: grid; gap: 7px; }
+  .feat li { position: relative; padding-left: 18px; color: #cfd2d4; font-size: .96rem; }
+  .feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); }
+  .info .btn { width: 100%; margin-top: 24px; }
+  .map.next { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .map.next .gal .main { aspect-ratio: 1600 / 950; }
+
+  /* 넣는 법 */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; counter-reset: s; }
+  .steps li { background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; }
+  .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--on); font-weight: 800; margin-bottom: 16px; }
+  .steps b { display: block; font-size: 1.1rem; } .steps p { color: var(--dim); font-size: .95rem; margin-top: 6px; }
+  code { font: 500 .86em "Cascadia Mono", Consolas, monospace; background: var(--pan2); border: 1px solid var(--line2); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+
+  /* 섹디터 */
+  .sek { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .sek .shot { display: block; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 30px 80px -20px rgb(201 220 85 / .16); }
+  .sek .act { margin-top: 28px; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 44px 60px; color: var(--faint); font-size: .9rem; }
+  footer .wrap { display: grid; gap: 10px; } footer b { color: var(--dim); font-weight: 600; margin-right: 6px; }
+
+  @media (max-width: 980px) {
+    nav .links a:not(.keep) { display: none; }
+    .map, .map.next, .sek { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
   }
-  #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -3; display: block; background: #04060b; }
-
-  /* ---------- 위 HUD 띠 ---------- */
-  .hud { display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 8px 22px; font-size: .72rem; letter-spacing: .18em; color: var(--dim);
-    border-bottom: 1px solid rgba(111, 129, 151, .25);
-    background: linear-gradient(180deg, rgba(20, 26, 34, .85), rgba(8, 10, 14, .6)); }
-  .hud b { color: var(--cyan); font-weight: normal; }
-  .hud .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan); margin-right: 8px; animation: blink 2.4s infinite; }
-  @keyframes blink { 0%, 60%, 100% { opacity: 1; } 70% { opacity: .2; } }
-
-  /* ---------- 제목 ---------- */
-  header { position: relative; text-align: center; padding: 9vh 20px 30px; min-height: 74vh; box-sizing: border-box; }
-  header h1, header .sub, header .kicker { text-shadow: 0 2px 18px rgba(0, 0, 0, .65); }
-  .down { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--amber-hi); text-decoration: none;
-    font-size: .78rem; letter-spacing: .35em; opacity: .85; text-shadow: 0 0 10px rgba(255, 170, 60, .8); animation: nudge 2.2s ease-in-out infinite; }
-  .down::after { content: ""; display: block; width: 10px; height: 10px; margin: 6px auto 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-  @keyframes nudge { 50% { transform: translate(-50%, 6px); } }
-  .kicker { font-size: .78rem; letter-spacing: .5em; color: var(--cyan); text-shadow: 0 0 10px var(--cyan-dim); }
-  h1 { margin: 12px auto 8px; max-width: 900px; font-family: "Bahnschrift", "Segoe UI", "Malgun Gothic", sans-serif; font-size: clamp(2rem, 6.4vw, 4rem); font-weight: 700; letter-spacing: .1em; line-height: 1.15; }
-  h1 .br { display: block; height: 0; }
-  h1 .ch { display: inline-block; min-width: .5em;
-    background: linear-gradient(180deg, var(--amber-hi) 0%, var(--amber) 45%, var(--amber-deep) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 14px rgba(255, 160, 50, .45)) drop-shadow(0 2px 0 #3a1c02); }
-  h1 .ch.scr { background: none; color: var(--cyan); -webkit-text-fill-color: var(--cyan); filter: drop-shadow(0 0 10px var(--cyan)); }
-  h1 .ch.flash { background: none; color: #e9fbff; -webkit-text-fill-color: #e9fbff; filter: drop-shadow(0 0 18px #9ff2ff); }
-  .sub { color: var(--dim); letter-spacing: .12em; font-size: .95rem; }
-  .rule { width: min(560px, 80%); height: 1px; margin: 26px auto 0;
-    background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 12px var(--cyan); opacity: .7; }
-
-  main { max-width: 980px; margin: 0 auto; padding: 18px 20px 70px; }
-
-  /* ---------- 유리 판 (스타 2 UI 느낌 : 뒤 장면이 비치는 반투명 · 청록 홀로그램 테두리 · 모서리 꺾쇠) ---------- */
-  .frame { position: relative; transition: transform .25s; }
-  .frame > .edge { border-radius: 6px; padding: 1px;
-    background: linear-gradient(135deg, rgba(140, 215, 255, .55), rgba(140, 215, 255, .06) 35%, rgba(140, 215, 255, .04) 65%, rgba(255, 170, 80, .35));
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .55); transition: background .25s, box-shadow .25s; }
-  .panel { position: relative; border-radius: 5px; padding: 22px 24px; overflow: hidden;
-    background: linear-gradient(180deg, rgba(14, 22, 34, .84), rgba(5, 8, 14, .9));
-    -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
-  .panel::before { /* 위 빛줄 */ content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(120, 220, 255, .95), transparent); }
-  .panel::after { /* 유리 번들거림 */ content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, rgba(255, 255, 255, .07), transparent 32%); }
-  .rivet { position: absolute; width: 14px; height: 14px; border: 0 solid var(--cyan); opacity: .85; filter: drop-shadow(0 0 4px var(--cyan)); }
-  .rivet.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; } .rivet.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
-  .maps .frame:hover { transform: translateY(-3px); }
-  .maps .frame:hover > .edge { background: linear-gradient(135deg, rgba(255, 195, 110, .75), rgba(255, 170, 80, .08) 40%, rgba(140, 215, 255, .08) 70%, rgba(140, 215, 255, .5));
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 26px rgba(255, 160, 60, .25); }
-  .sec { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; font-size: .72rem; letter-spacing: .45em; color: var(--cyan);
-    text-shadow: 0 0 10px var(--cyan-dim); }
-  .sec::before, .sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(120, 220, 255, .5)); }
-  .sec::after { background: linear-gradient(90deg, rgba(120, 220, 255, .5), transparent); }
-
-  .tag { font-size: .7rem; letter-spacing: .3em; color: var(--cyan); }
-  .card-top { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
-  .emblem { flex: none; width: 64px; height: 72px; display: grid; place-items: center; position: relative;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #ffd38a, #a4500d); }
-  .emblem::after { content: ""; position: absolute; inset: 2px; clip-path: inherit;
-    background: radial-gradient(circle at 50% 28%, rgba(120, 60, 15, .95), rgba(10, 9, 12, .96) 72%); }
-  .emblem b { position: relative; z-index: 1; font-weight: 900; font-size: 1.35rem; color: var(--amber-hi); text-shadow: 0 0 12px rgba(255, 170, 60, .9); }
-  .card h2 { margin: 0; font-size: 1.35rem; letter-spacing: .03em; }
-  .ver { display: inline-block; margin-top: 6px; padding: 0 10px; font-size: .8rem; font-weight: bold; letter-spacing: .05em;
-    color: var(--amber-hi); background: rgba(255, 170, 60, .12); border: 1px solid rgba(255, 185, 90, .55); border-radius: 3px; }
-  .meta { display: flex; gap: 18px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid rgba(120, 220, 255, .16);
-    font-size: .85rem; color: var(--dim); }
-  .meta span b { color: var(--text); font-weight: normal; margin-left: 6px; }
-
-  /* ---------- 받기 단추 ---------- */
-  .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
-    padding: 11px 26px 11px 22px; text-decoration: none; font-weight: bold; letter-spacing: .12em; color: #1d0f00;
-    background: linear-gradient(180deg, var(--amber-hi), var(--amber) 55%, var(--amber-deep));
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    overflow: hidden; transition: filter .2s, transform .1s; }
-  .btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent); transform: skewX(-20deg); }
-  .btn:hover { filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 179, 71, .8)); }
-  .btn:hover::after { animation: sweep .7s ease-out; }
-  .btn:active { transform: translateY(1px); }
-  .btn svg { width: 18px; height: 18px; }
-  @keyframes sweep { to { left: 120%; } }
-
-  /* ---------- 섹디터 ---------- */
-  .edt { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px; align-items: center; }
-  .edt-pic img { display: block; width: 100%; height: auto; border: 1px solid rgba(120, 220, 255, .25); border-radius: 4px; }
-  .edt h2 { margin-top: 6px; } .edt p { margin: 8px 0 0; color: var(--dim); word-break: keep-all; }
-  @media (max-width: 680px) { .edt { grid-template-columns: minmax(0, 1fr); } }
-
-  /* ---------- 설치 안내 ---------- */
-  .guide { margin-top: 26px; }
-  .guide h3 { margin: 2px 0 14px; font-size: 1.05rem; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .steps li { display: flex; gap: 14px; align-items: baseline; color: var(--dim); }
-  .steps .n { flex: none; font-family: Consolas, monospace; color: var(--cyan); text-shadow: 0 0 8px var(--cyan-dim); }
-  .steps code { color: var(--text); background: rgba(49, 225, 255, .08); border: 1px solid rgba(49, 225, 255, .2); padding: 0 6px; }
-
-  footer { text-align: center; color: #56606d; font-size: .75rem; letter-spacing: .3em; padding: 0 0 34px; }
-
-  /* 나타나기 */
-  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s ease-out forwards; }
-  .d1 { animation-delay: .9s; } .d2 { animation-delay: 1.05s; } .d3 { animation-delay: 1.2s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 560px) {
-    .hud .r { display: none; }
-    .hud { font-size: .62rem; letter-spacing: .12em; }
-    .hud > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    header { padding-top: 7vh; min-height: 62vh; }
-    .panel { padding: 18px 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rise { animation: none; opacity: 1; transform: none; }
-    .hud .dot { animation: none; }
-  }
+  @media (max-width: 520px) { .wrap { width: min(var(--wrap), 100% - 32px); } .meta { grid-template-columns: minmax(0, 1fr); } .brand small { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="brand" href="#top">임신박 맵 저장소 <small>Pregnant_Park</small></a>
+    <div class="links">
+      <a href="#maps">맵</a><a href="#howto">맵 넣는 법</a><a class="keep" href="editor/">섹디터</a><a class="keep get" href="#maps">맵 다운로드</a>
+    </div>
+  </div>
+</nav>
 
-<div class="hud">
-  <span><span class="dot"></span>STARCRAFT : REMASTERED · <b>USE MAP SETTINGS</b></span>
-  <span class="r">PREGNANT_PARK · MAP ARCHIVE</span>
-</div>
-
-<header>
-  <div class="kicker">PREGNANT_PARK · 임신박</div>
-  <h1 id="title" aria-label="StarCraft Use Map Archive">STARCRAFT<br>USE MAP ARCHIVE</h1>
-  <div class="sub">스타크래프트 유즈맵 저장소</div>
-  <div class="rule"></div>
-  <a class="down" href="#maps">MAPS</a>
+<header class="hero" id="top">
+  <div class="bg"><img src="img/hero.webp" width="1600" height="650" alt=""></div>
+  <div class="wrap">
+    <span class="chip"><b>StarCraft: Remastered</b> 유즈맵</span>
+    <h1>직접 만든 <em>마린키우기</em> 맵을 받아 가세요</h1>
+    <p class="lead">Pregnant_Park(임신박)이 만드는 마린키우기 유즈맵 저장소입니다. 최신 버전을 받아 바로 방을 만들 수 있습니다.</p>
+    <div class="act">
+      <a class="btn pri" href="#maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>맵 다운로드</a>
+      <a class="btn" href="#howto">맵 넣는 법</a>
+    </div>
+    <div class="stats">
+      <div><b>2개</b><span>지금 받을 수 있는 맵</span></div>
+      <div><b>1 ~ 5명</b><span>솔로부터 5인까지</span></div>
+      <div><b>1개</b><span>출시 예정</span></div>
+    </div>
+  </div>
 </header>
 
 <main>
-  <div class="sec" id="maps"><span>AVAILABLE MAPS</span></div>
-  <div class="maps">
-    <div class="frame rise d1"><div class="edge"><div class="panel card">
-      <i class="rivet tr"></i><i class="rivet bl"></i>
-      <div class="tag">MAP 01</div>
-      <div class="card-top">
-        <div class="emblem"><b>Ⅱ</b></div>
-        <div>
-          <h2>마린키우기 세로2</h2>
-          <span class="ver">v3.32</span>
-        </div>
-      </div>
-      <div class="meta"><span>올린 날<b>2026-12-17</b></span><span>크기<b>63.4 MB</b></span></div>
-      <a class="btn" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/length2-v3.32/MSF_Length2_v3.32.scx">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>맵 받기</a>
-    </div></div></div>
+<section id="maps" style="padding-top:clamp(32px,5vw,64px)">
+  <div class="wrap">
+    <span class="eyebrow">맵</span>
+    <h2>마린키우기 맵</h2>
 
-    <div class="frame rise d2"><div class="edge"><div class="panel card">
-      <i class="rivet tr"></i><i class="rivet bl"></i>
-      <div class="tag">MAP 02</div>
-      <div class="card-top">
-        <div class="emblem"><b>BM</b></div>
-        <div>
-          <h2>마린키우기 BabyMon</h2>
-          <span class="ver">v1.23</span>
+    <article class="map" id="length2">
+      <div class="gal">
+        <div class="main"><img src="img/l21.webp" width="1280" height="560" alt="마린키우기 세로2 게임 화면 : 마린 부대가 적 진영과 싸우는 장면"></div>
+        <div class="th">
+          <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/l21.webp" data-alt="마린키우기 세로2 게임 화면 : 마린 부대가 적 진영과 싸우는 장면"><img src="img/l21.webp" width="1280" height="560" alt="" loading="lazy"></button>
+          <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/l22.webp" data-alt="마린키우기 세로2 게임 화면 : 푸른 폭발이 일어나는 장면"><img src="img/l22.webp" width="1280" height="560" alt="" loading="lazy"></button>
+          <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/l23.webp" data-alt="마린키우기 세로2 게임 화면 : 최종보스 Rhegb 패턴"><img src="img/l23.webp" width="1280" height="560" alt="" loading="lazy"></button>
         </div>
+        <p class="credit">게임 화면 : 민씨 · <a href="https://www.youtube.com/watch?v=xJZdmfaekHs" target="_blank" rel="noopener">마린키우기 세로2 2.82 루나틱 솔로 공략영상</a> (예전 버전)</p>
       </div>
-      <div class="meta"><span>올린 날<b>2026-12-17</b></span><span>크기<b>54.1 MB</b></span></div>
-      <a class="btn" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/babymon-v1.23/MSF_BabyMon_v1.23.scx">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>맵 받기</a>
-    </div></div></div>
+      <div class="info">
+        <span class="tag">MAP 01 · MSF_Length2</span>
+        <h3>마린키우기 세로2 <small>v3.32</small></h3>
+        <p>아래에서 위로 뚫고 올라가는 세로형 마린키우기입니다.</p>
+        <dl class="meta">
+          <div><dt>인원</dt><dd>1 ~ 5명</dd></div>
+          <div><dt>맵 크기</dt><dd>64 × 256 · Space Platform</dd></div>
+          <div><dt>올린 날</dt><dd>2026-12-17</dd></div>
+          <div><dt>파일 크기</dt><dd>63.4 MB</dd></div>
+        </dl>
+        <div class="lv">
+          <h4>난이도 4단계</h4>
+          <ol><li>Normal</li><li>Hard</li><li>Lunatic</li><li>Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
+        </div>
+        <div class="feat">
+          <h4>특징</h4>
+          <ul>
+            <li>중간보스 · 건작보스 · 최종보스까지 이어지는 진행</li>
+            <li>광산에 일반 마린을 넣으면 영웅 마린으로 바뀝니다</li>
+            <li>혼자 해도 끝까지 갈 수 있도록 솔로 보너스가 있습니다</li>
+            <li>기부 · 환전 · 칭호</li>
+          </ul>
+        </div>
+        <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/length2-v3.32/MSF_Length2_v3.32.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>세로2 다운로드 <small>63.4 MB</small></a>
+      </div>
+    </article>
+
+    <article class="map" id="babymon">
+      <div class="gal">
+        <div class="main"><img src="img/bm1.webp" width="1280" height="560" alt="마린키우기 BabyMon 게임 화면 : 마린 부대와 프로토스 진영의 큰 전투" loading="lazy"></div>
+        <div class="th">
+          <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/bm1.webp" data-alt="마린키우기 BabyMon 게임 화면 : 마린 부대와 프로토스 진영의 큰 전투"><img src="img/bm1.webp" width="1280" height="560" alt="" loading="lazy"></button>
+          <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/bm2.webp" data-alt="마린키우기 BabyMon 게임 화면 : 폭발이 이어지는 전투"><img src="img/bm2.webp" width="1280" height="560" alt="" loading="lazy"></button>
+          <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/bm3.webp" data-alt="마린키우기 BabyMon 게임 화면 : 불길에 휩싸인 보스"><img src="img/bm3.webp" width="1280" height="560" alt="" loading="lazy"></button>
+        </div>
+        <p class="credit">게임 화면 : 김로리 · <a href="https://www.youtube.com/watch?v=r7tXOzwj0iw" target="_blank" rel="noopener">마린키우기 Babymon 1.2 Galatic 솔로</a> (예전 버전)</p>
+      </div>
+      <div class="info">
+        <span class="tag">MAP 02 · MSF_BabyMon</span>
+        <h3>마린키우기 BabyMon <small>v1.23</small></h3>
+        <p>문명 단계를 이름으로 한 다섯 난이도와 다양한 보스 패턴이 있는 마린키우기입니다.</p>
+        <dl class="meta">
+          <div><dt>인원</dt><dd>1 ~ 5명</dd></div>
+          <div><dt>맵 크기</dt><dd>192 × 192 · Installation</dd></div>
+          <div><dt>올린 날</dt><dd>2026-12-17</dd></div>
+          <div><dt>파일 크기</dt><dd>54.1 MB</dd></div>
+        </dl>
+        <div class="lv">
+          <h4>난이도 5단계</h4>
+          <ol><li>Planetary<i>입문</i></li><li>Stellar<i>도전</i></li><li>Galactic<i>지옥</i></li><li>Universal<i>극한</i></li><li>Multiversal<i>불가능</i></li></ol>
+        </div>
+        <div class="feat">
+          <h4>특징</h4>
+          <ul>
+            <li>중간보스 · 건작보스 · 최종보스, 보스마다 다른 패턴</li>
+            <li>패링 패턴 : 점이 원 안에 들어오면 SPACE</li>
+            <li>2단계 이상은 92분 30초부터 15분마다 강유닛 웨이브</li>
+            <li>솔로 플레이 지원 · 기부 · 환전 · 칭호</li>
+          </ul>
+        </div>
+        <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/babymon-v1.23/MSF_BabyMon_v1.23.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>BabyMon 다운로드 <small>54.1 MB</small></a>
+      </div>
+    </article>
+
+    <article class="map next" id="marine1">
+      <div class="info">
+        <span class="tag">MAP 03 · MSF_I</span>
+        <h3>마린키우기 I <small class="soon">출시 예정</small></h3>
+        <p>지금 만들고 있는 다음 맵입니다. 출시되면 이 자리에서 받을 수 있습니다.</p>
+      </div>
+      <div class="gal">
+        <div class="main"><img src="editor/img/hero.webp" width="1600" height="950" alt="섹디터로 마린키우기 I 을 연 화면" loading="lazy"></div>
+        <p class="credit">섹디터로 연 맵 화면</p>
+      </div>
+    </article>
   </div>
+</section>
 
-  <div class="sec" id="editor" style="margin-top:34px"><span>MAP EDITOR</span></div>
-  <div class="frame rise d3"><div class="edge"><div class="panel card edt">
-    <i class="rivet tr"></i><i class="rivet bl"></i>
-    <a class="edt-pic" href="editor/"><img src="editor/img/hero.webp" width="1600" height="950" alt="섹디터로 맵을 여는 화면" loading="lazy"></a>
-    <div>
-      <div class="tag">SEK EDITOR</div>
-      <h2>섹디터</h2>
-      <p>스타크래프트 리마스터 유즈맵 편집기. 지형 · 유닛 · DatEdit · TEP 트리거 · EUD 빌드를 한 창에서 합니다.</p>
-      <a class="btn" href="editor/">기능 보기</a>
-    </div>
-  </div></div></div>
-
-  <div class="frame guide rise d3"><div class="edge"><div class="panel">
-    <i class="rivet tr"></i><i class="rivet bl"></i>
-    <div class="tag">BRIEFING</div>
-    <h3>받은 맵 넣는 법</h3>
+<section id="howto" style="background:var(--deep)">
+  <div class="wrap">
+    <span class="eyebrow">맵 넣는 법</span>
+    <h2>받은 맵으로 방 만들기</h2>
     <ol class="steps">
-      <li><span class="n">01</span><span>위에서 <code>.scx</code> 파일을 받습니다.</span></li>
-      <li><span class="n">02</span><span><code>문서\StarCraft\Maps\Download</code> 폴더에 넣습니다.</span></li>
-      <li><span class="n">03</span><span>스타크래프트 → 사용자 지정 게임 → 방 만들기에서 맵을 고릅니다.</span></li>
+      <li><b>맵 다운로드</b><p>위에서 <code>.scx</code> 파일을 받습니다.</p></li>
+      <li><b>맵 폴더에 넣기</b><p><code>문서\StarCraft\Maps\Download</code> 폴더에 넣습니다.</p></li>
+      <li><b>방 만들기</b><p>스타크래프트 → 사용자 지정 게임 → 방 만들기에서 맵을 선택합니다.</p></li>
     </ol>
-  </div></div></div>
+  </div>
+</section>
+
+<section id="editor">
+  <div class="wrap sek">
+    <div>
+      <span class="eyebrow">맵 편집기</span>
+      <h2>이 맵들은 섹디터로 만듭니다</h2>
+      <p class="lead">지형과 유닛 배치, DatEdit, TEP lua 트리거, EUD 빌드까지 한 프로그램에서 작업하는 스타크래프트 리마스터 유즈맵 편집기입니다. 지금 베타 버전을 받을 수 있습니다.</p>
+      <div class="act"><a class="btn pri" href="editor/">섹디터 보기</a><a class="btn" href="editor/#download">베타 다운로드</a></div>
+    </div>
+    <a class="shot" href="editor/"><img src="editor/img/terrain.webp" width="1600" height="950" alt="섹디터 지형 편집 화면" loading="lazy"></a>
+  </div>
+</section>
 </main>
 
-<footer>PREGNANT_PARK · 임신박 · USE MAP ARCHIVE</footer>
+<footer>
+  <div class="wrap">
+    <p><b>만든 이</b>Pregnant_Park · 임신박</p>
+    <p>게임 화면은 각 영상을 만든 분의 유튜브 영상에서 가져왔습니다. StarCraft와 StarCraft: Remastered는 Blizzard Entertainment의 상표이며, 이 사이트는 Blizzard와 관련이 없습니다.</p>
+  </div>
+</footer>
 
 <script>
-
-// 제목 글자 풀기 (청록 무늬 → 하얀 번쩍 → 주황)
-(() => {
-  const el = document.getElementById('title'), lines = el.innerText.split('\n'), pool = '▚▞▙▟◢◣◤◥#%&*+=<>/01';
-  el.textContent = '';
-  const chs = []; // 줄 사이 = 줄바꿈 , 빈칸 = 그대로 (풀지 않음)
-  lines.forEach((ln, li) => {
-    if (li) { const b = document.createElement('span'); b.className = 'br'; el.append(b); }
-    for (const c of ln) {
-      if (c === ' ') { el.append(' '); continue; }
-      const s = document.createElement('span'); s.className = 'ch scr'; s.textContent = pool[0]; s.setAttribute('aria-hidden', 'true'); el.append(s); chs.push({s, c});
-    }
-  });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chs.forEach(o => { o.s.className = 'ch'; o.s.textContent = o.c; }); return; }
-  const t0 = performance.now();
-  (function step(t) {
-    let done = true;
-    chs.forEach((o, i) => {
-      const at = 250 + i * 55, k = t - t0;
-      if (k < at) { done = false; if (Math.random() < .5) o.s.textContent = pool[Math.random() * pool.length | 0]; }
-      else if (k < at + 90) { done = false; o.s.className = 'ch flash'; o.s.textContent = o.c; }
-      else if (o.s.className !== 'ch') { o.s.className = 'ch'; o.s.textContent = o.c; } // 틱이 늦어 번쩍을 건너뛰어도 글자는 꼭 제자리로
-    });
-    if (!done) requestAnimationFrame(step);
-  })(t0);
-})();
-
+document.querySelectorAll('.gal').forEach(g => {
+  const main = g.querySelector('.main img'), bs = [...g.querySelectorAll('.th button')];
+  bs.forEach(b => b.addEventListener('click', () => {
+    main.src = b.dataset.src; main.alt = b.dataset.alt;
+    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+});
 </script>
-<script src="scene.js?v=6"></script>
 </body>
 </html>
