@@ -98,6 +98,8 @@
   .lv li.rb i { color: var(--faint); -webkit-text-fill-color: var(--faint); }
   .lv li.hid { border-style: dashed; color: var(--dim); }
   .feat li b { color: var(--ink); }
+  .lv .fxn { font-weight: 500; color: var(--faint); margin-left: 6px; font-size: .8rem; }
+  .lv li .fx span { transition: none; }
   .feat .new { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .04em; color: var(--on); background: var(--lime); border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
   .feat { margin-top: 20px; } .feat ul { display: grid; gap: 7px; }
   .feat li { position: relative; padding-left: 18px; color: #cfd2d4; font-size: .96rem; }
@@ -213,7 +215,7 @@
       <div class="info">
         <span class="tag">MAP 02 · MSF_BabyMon</span>
         <h3>마린키우기 BabyMon <small>v1.23</small></h3>
-        <p>문명 단계를 이름으로 한 다섯 난이도와, 보스마다 다른 패턴을 피하고 막는 마린키우기입니다.</p>
+        <p>BABYMONSTER를 주제로 한 마린키우기입니다. 난이도는 문명 단계를 이름으로 한 다섯 단계입니다.</p>
         <dl class="meta">
           <div><dt>인원</dt><dd>1 ~ 5명</dd></div>
           <div><dt>맵 크기</dt><dd>192 × 192 · Installation</dd></div>
@@ -221,17 +223,16 @@
           <div><dt>파일 크기</dt><dd>54.1 MB</dd></div>
         </dl>
         <div class="lv">
-          <h4>난이도 5단계</h4>
-          <ol><li style="--c:#e0e04a">Planetary<i>입문</i></li><li style="--c:#f43a2a">Stellar<i>도전</i></li><li style="--c:#22dcf6">Galactic<i>지옥</i></li><li style="--c:#b46ad0">Universal<i>극한</i></li><li class="rb" style="--c:#f8961e">Multiversal<i>불가능</i></li></ol>
+          <h4>난이도 5단계 <span class="fxn">게임 속 난이도 이름 효과 그대로</span></h4>
+          <ol><li style="--c:#e0e04a" data-fx="B" data-col="3" data-pair="23">Planetary<i>입문</i></li><li style="--c:#f43a2a" data-fx="G" data-col="8" data-pair="27">Stellar<i>도전</i></li><li style="--c:#22dcf6" data-fx="D" data-col="31" data-pair="29">Galactic<i>지옥</i></li><li style="--c:#b46ad0" data-fx="BC" data-col="16" data-pair="30">Universal<i>극한</i></li><li style="--c:#f8961e" data-fx="FA" data-col="17" data-pair="27">Multiversal<i>불가능</i></li></ol>
         </div>
         <div class="feat">
           <h4>특징</h4>
           <ul>
-            <li><b>중간보스 6명</b>, 보스마다 다른 패턴 : 마린을 끌어당기는 개미지옥, 점이 원 안에 들어오면 SPACE로 막는 패링, 하늘에서 떨어지는 탄</li>
-            <li><b>최종보스 BABYMONSTER</b> : 머리 · 갈비뼈 탄막을 피하는 패턴 (인원수에 맞춰 조정)</li>
-            <li>잡건물 · 일반 건작 일부가 판마다 무작위로 나옵니다</li>
-            <li>2단계 이상 : 중간보스가 나올 때 궤도 폭격, 92분 30초부터 15분마다 강유닛 웨이브 (4번째마다 더 센 웨이브)</li>
-            <li>난이도가 오를수록 화려해지는 난이도 이름 효과</li>
+            <li><b>중간보스 6명</b>은 걸그룹 BABYMONSTER 멤버 이름 : PHARITA · CHIQUITA · RORA · RUKA · ASA · AHYEON</li>
+            <li><b>BABYMONSTER 노래</b>가 들어 있습니다 : 난이도별 오프닝 곡과 최종보스 곡 (DRIP · WE GO UP · Psycho 등)</li>
+            <li><b>최종보스 BABYMONSTER</b>는 특이하게 <b>뱀 형태</b> : 머리가 마린을 쫓고 몸통 마디가 뒤따라옵니다</li>
+            <li><b>잡건물 · 일반 건작 일부가 판마다 무작위로</b> 나옵니다</li>
           </ul>
         </div>
         <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/babymon-v1.23/MSF_BabyMon_v1.23.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>BabyMon 다운로드 <small>54.1 MB</small></a>
@@ -292,6 +293,32 @@ document.querySelectorAll('.gal').forEach(g => {
     bs.forEach(x => x.setAttribute('aria-pressed', x === b));
   }));
 });
+(() => {
+  // BabyMon 난이도 이름 효과 : 맵의 DifNameFX.lua 와 같은 식 (1프레임 = 1/24초)
+  const PAL = {3: '#dcdc3c', 4: '#ffffff', 5: '#848484', 7: '#10fc18', 8: '#f40404', 14: '#2c64e8', 16: '#a050c0', 17: '#f88c14', 23: '#fcfc38', 27: '#ecb4a8', 29: '#74a47c', 30: '#9090c8', 31: '#00e4fc'};
+  const CYC = {B: 48, G: 24, D: 48, BC: 48, FA: 84}, RB = [8, 17, 23, 7, 31, 14, 16];
+  const rnd = (a, b) => { let x = (a * 7919 + b * 104729 + 12345) % 2147483647; x = (x * 48271) % 2147483647; x = (x * 48271) % 2147483647; return x / 2147483647; };
+  const F = {};
+  F.B = (s, i, W, d) => { const v = Math.sin(s * 2 * Math.PI / 48 - i * .55); return v > .45 ? 4 : v > -.35 ? d.col : d.pair; };
+  F.G = (s, i, W, d) => (i % 2) === Math.floor(s / 6) % 2 ? d.pair : d.col;
+  F.D = (s, i, W, d) => { const m = (W - 1) / 2, dist = Math.abs(i - m);
+    if (s >= 14 && s < 24) return s < 16 ? 4 : d.pair;
+    if (s < 14) { const r = s * (m + 1) / 14; if (dist <= r) return dist > r - 1.5 ? 4 : d.pair; return d.col; }
+    if (s < 38) { const r = (m + 1) - (s - 24) * (m + 1) / 14; return dist >= r ? d.col : d.pair; }
+    return d.col; };
+  F.C = (s, i, W, d) => { for (let k = 0; k < 4; k++) { const t0 = Math.floor(rnd(k, 7) * 48), p = Math.floor(rnd(k, 11) * W), dt = (s - t0 + 48) % 48; if (p === i && dt < 2) return 4; if (p === i && dt < 4) return 23; } return d.col; };
+  F.BC = (s, i, W, d) => { const v = F.C(s, i, W, d); return v !== d.col ? v : F.B(s, i, W, d); };
+  F.FA = (s, i, W, d) => { if (s >= 60 && s < 66) { const r = rnd(i + 1, s + 101); return r < .18 ? 8 : r < .34 ? 31 : r < .42 ? 4 : d.col; } return RB[(i + Math.floor(s / 2)) % 7]; };
+  const L = [...document.querySelectorAll('.lv li[data-fx]')].map(li => {
+    const t = li.firstChild, w = document.createElement('span'); w.className = 'fx';
+    const S = [...t.textContent].map(ch => { const e = document.createElement('span'); e.textContent = ch; w.append(e); return e; });
+    li.replaceChild(w, t); return {S, fx: li.dataset.fx, d: {col: +li.dataset.col, pair: +li.dataset.pair}};
+  });
+  if (!L.length) return;
+  const draw = s => { for (const a of L) { const t = s % CYC[a.fx]; a.S.forEach((e, i) => { e.style.color = PAL[F[a.fx](t, i, a.S.length, a.d)] || '#fff'; }); } };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0); return; }
+  let s = 0, last = 0; const loop = t => { if (t - last >= 1000 / 24) { last = t; draw(s++); } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
