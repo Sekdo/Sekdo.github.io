@@ -193,6 +193,8 @@
   .card h2 { margin: 0; }
   .card p { margin-top: 12px; color: #2c3110; }
   .soon { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 26px; border-radius: 10px; background: var(--on); color: #eef3d2; font-weight: 650; }
+  a.soon { text-decoration: none; } a.soon:hover { background: #000; }
+  .card small a { color: inherit; font-weight: 600; }
   .soon::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgb(201 220 85 / .25); }
   .card small { display: block; margin-top: 14px; color: #3d4318; font-size: .88rem; }
   .req { display: grid; }
@@ -246,12 +248,12 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="head">
-      <span class="chip"><b>0.1.0</b> 스타크래프트 리마스터 유즈맵 편집기</span>
+      <span class="chip"><b>0.1.0 베타</b> 스타크래프트 리마스터 유즈맵 편집기</span>
       <h1>맵 편집부터 <em>EUD 빌드</em>까지<br>프로그램 하나로</h1>
       <p class="lead">지형과 유닛 배치, DatEdit, TEP lua 트리거, EUD 빌드까지 한 프로그램에서 작업합니다. ScmDraft, EUD Editor, TEP를 번갈아 켤 필요가 없습니다.</p>
       <p class="by">마린키우기 세로2 · BabyMon 제작자 <b>Pregnant_Park</b>이 직접 쓰려고 만든 편집기입니다.</p>
       <div class="act">
-        <a class="btn pri" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Windows용 다운로드<small>0.1.0</small></a>
+        <a class="btn pri" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Windows용 다운로드<small>0.1.0 베타</small></a>
         <a class="btn" href="#tour">기능 둘러보기</a>
       </div>
       <div class="meta"><span>Windows 10 · 11 (64비트)</span><span>설치 없이 exe 하나로 실행</span><span>빌드 도구 포함</span></div>
@@ -466,8 +468,8 @@
       <div class="card">
         <h2>다운로드</h2>
         <p>설치 없이 exe 파일 하나로 실행합니다. 처음 실행하면 스타크래프트 폴더를 자동으로 찾습니다.</p>
-        <div class="soon">공개 준비 중입니다</div>
-        <small>버전 0.1.0 · Windows 10 · 11 (64비트)</small>
+        <a class="soon" href="https://github.com/Sekdo/SEK-Editor-Release/releases/download/v0.1.0-beta/SEK_Editor_0.1.0_beta.exe" download>베타 0.1.0 다운로드 (26MB)</a>
+        <small>Windows 10 · 11 (64비트) · 베타 버전이라 작업하던 맵은 따로 복사해 두고 쓰세요. <a href="https://github.com/Sekdo/SEK-Editor-Release/releases">모든 버전</a> · <a href="https://github.com/Sekdo/SEK-Editor-Release/issues">문제 신고</a></small>
       </div>
       <div>
         <dl class="req">
