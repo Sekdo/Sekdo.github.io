@@ -142,7 +142,7 @@
   .tag { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--lime); border: 1px solid rgb(201 220 85 / .4); border-radius: 99px; padding: 0 8px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; }
 
   /* 시작하기 · 만든 맵 · 만든 사람 */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; counter-reset: s; }
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 44px; counter-reset: s; }
   .steps li { position: relative; background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; }
   .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--on); font-weight: 800; margin-bottom: 16px; }
   .steps b { display: block; font-size: 1.1rem; } .steps p { color: var(--dim); font-size: .95rem; margin-top: 6px; }
@@ -173,6 +173,11 @@
   .chat.play .cd { animation-delay: 6s; } .chat.play .ask { animation-delay: 6.6s; } .chat.play .ask i:first-of-type { animation: press 1.4s 7.2s 2; }
   .chat { position: relative; }
 
+  .steps .case { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .steps .cases { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; }
+  .steps .case h4 { margin: 0; font-size: .9rem; color: var(--lime); font-weight: 650; }
+  .steps .case p { margin-top: 4px; }
+
   /* 그 밖에 */
   .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 48px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
   .more li { background: var(--bg); padding: 24px 22px 26px; }
@@ -180,12 +185,18 @@
 
   /* 맵 · 테마 */
   .maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
-  .maps figure .shot, .themes .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--line2); background: #000; }
+  .maps figure .shot, .themes .shot, .thbig .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--line2); background: #000; }
   .maps .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   figcaption { margin-top: 10px; font-size: .92rem; color: var(--dim); }
   figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
   .themes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-  .themes figcaption { text-align: center; margin-top: 8px; font-size: .86rem; }
+  .themes button { all: unset; box-sizing: border-box; cursor: pointer; display: block; border-radius: 12px; padding: 6px; border: 2px solid transparent; transition: border-color .15s, background .15s; }
+  .themes button .shot { display: block; opacity: .7; transition: opacity .15s; } .themes button img { width: 100%; }
+  .themes button .nm { display: block; text-align: center; margin-top: 8px; font-size: .9rem; color: var(--dim); }
+  .themes button:hover .shot { opacity: 1; } .themes button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .themes button[aria-pressed="true"] { border-color: var(--lime); background: var(--pan); } .themes button[aria-pressed="true"] .shot { opacity: 1; } .themes button[aria-pressed="true"] .nm { color: var(--ink); font-weight: 650; }
+  .thbig { margin-top: 20px; } .thbig .shot { box-shadow: 0 30px 80px -30px rgb(0 0 0 / .8); } .thbig img { width: 100%; }
+  .thbig figcaption { text-align: center; }
 
   /* 내려받기 */
   .dl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
@@ -221,13 +232,14 @@
     .split, .split.pc, .ai, .dl { grid-template-columns: minmax(0, 1fr); }
     .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li.wide { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
     .wrap { width: min(var(--wrap), 100% - 32px); }
     .one, .maps, .more { grid-template-columns: minmax(0, 1fr); }
     .flow { grid-template-columns: minmax(0, 1fr); } .flow li, .flow li:first-child, .flow li:last-child { margin: -1px 0 0; border-radius: 0; } .flow li:first-child { border-radius: var(--r) var(--r) 0 0; margin: 0; } .flow li:last-child { border-radius: 0 0 var(--r) var(--r); }
     .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: minmax(0, 1fr); } .steps .cases { grid-template-columns: minmax(0, 1fr); }
     .req div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .win { border-radius: 8px 8px 0 0; }
   }
@@ -450,14 +462,15 @@
     <div class="head" style="margin-top:clamp(56px,7vw,88px)">
       <h3>테마 6종</h3>
     </div>
-    <div class="themes">
-      <figure><div class="shot"><img loading="lazy" src="img/th_dark.webp" width="640" height="380" alt=""></div><figcaption>어두운</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/th_owl.webp" width="640" height="380" alt=""></div><figcaption>나이트 아울</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/th_light.webp" width="640" height="380" alt=""></div><figcaption>밝은</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/th_terran.webp" width="640" height="380" alt=""></div><figcaption>테란</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/th_zerg.webp" width="640" height="380" alt=""></div><figcaption>저그</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="img/th_protoss.webp" width="640" height="380" alt=""></div><figcaption>프로토스</figcaption></figure>
+    <div class="themes" role="group" aria-label="테마 선택">
+      <button type="button" aria-pressed="true" data-t="dark" data-n="어두운"><span class="shot"><img loading="lazy" src="img/th_dark.webp" width="640" height="380" alt=""></span><span class="nm">어두운</span></button>
+      <button type="button" aria-pressed="false" data-t="owl" data-n="나이트 아울"><span class="shot"><img loading="lazy" src="img/th_owl.webp" width="640" height="380" alt=""></span><span class="nm">나이트 아울</span></button>
+      <button type="button" aria-pressed="false" data-t="light" data-n="밝은"><span class="shot"><img loading="lazy" src="img/th_light.webp" width="640" height="380" alt=""></span><span class="nm">밝은</span></button>
+      <button type="button" aria-pressed="false" data-t="terran" data-n="테란"><span class="shot"><img loading="lazy" src="img/th_terran.webp" width="640" height="380" alt=""></span><span class="nm">테란</span></button>
+      <button type="button" aria-pressed="false" data-t="zerg" data-n="저그"><span class="shot"><img loading="lazy" src="img/th_zerg.webp" width="640" height="380" alt=""></span><span class="nm">저그</span></button>
+      <button type="button" aria-pressed="false" data-t="protoss" data-n="프로토스"><span class="shot"><img loading="lazy" src="img/th_protoss.webp" width="640" height="380" alt=""></span><span class="nm">프로토스</span></button>
     </div>
+    <figure class="thbig"><div class="shot"><img loading="lazy" src="img/thl_dark.webp" width="1600" height="950" alt="어두운 테마로 본 섹디터 화면"></div><figcaption>어두운 테마 · 맨 위 줄 오른쪽 끝에서 바꿀 수 있습니다</figcaption></figure>
   </div>
 </section>
 
@@ -486,12 +499,15 @@
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">시작하기</span>
-      <h2>3단계로 바로 시작</h2>
+      <h2>처음 쓰는 법</h2>
     </div>
     <ol class="steps">
       <li><b>exe 실행</b><p>따로 설치할 필요가 없습니다. 윈도우 경고가 뜨면 ‘추가 정보’ → ‘실행’을 누르세요.</p></li>
       <li><b>스타크래프트 폴더 확인</b><p>설치된 리마스터를 자동으로 찾아 보여 줍니다. 찾지 못했을 때만 직접 선택하면 됩니다.</p></li>
-      <li><b>맵 열고 <kbd>Ctrl</kbd> + <kbd>B</kbd></b><p>기존 lua 폴더와 e3s · e2s는 ‘파일’ 탭 → ‘파일 연결’에서 연결합니다. 빌드하면 게임용 맵이 만들어집니다.</p></li>
+      <li class="wide"><b>맵 준비</b>
+        <div class="cases"><div class="case"><h4>쓰던 맵이면</h4><p>‘파일’ → ‘열기’로 맵을 열고, ‘파일’ → ‘파일 연결’에서 기존 lua 폴더와 e3s · e2s를 연결합니다.</p></div>
+        <div class="case"><h4>새로 만들면</h4><p>‘파일’ → ‘새 맵 만들기’(<kbd>Ctrl</kbd> + <kbd>N</kbd>)에서 타일셋과 크기를 정하고, ‘트리거’ → ‘트리거 설정’에서 lua 폴더를 정합니다. DatEdit 값은 연결할 파일 없이 바로 고칠 수 있습니다.</p></div></div></li>
+      <li><b><kbd>Ctrl</kbd> + <kbd>B</kbd>로 빌드</b><p>플러그인은 ‘빌드’ → ‘플러그인’에서 넣습니다. 빌드하면 게임에 넣을 맵이 만들어지고, 원본 맵은 그대로입니다.</p></li>
     </ol>
   </div>
 </section>
@@ -521,6 +537,14 @@
     });
   });
   pick(tabs[0]);
+})();
+(() => {
+  const big = document.querySelector('.thbig img'), cap = document.querySelector('.thbig figcaption'), bs = [...document.querySelectorAll('.themes button')];
+  bs.forEach(b => b.addEventListener('click', () => {
+    big.src = `img/thl_${b.dataset.t}.webp`; big.alt = `${b.dataset.n} 테마로 본 섹디터 화면`;
+    cap.textContent = `${b.dataset.n} 테마 · 맨 위 줄 오른쪽 끝에서 바꿀 수 있습니다`;
+    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
 })();
 
 (() => {
