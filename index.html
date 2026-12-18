@@ -93,7 +93,11 @@
   .lv ol { display: flex; flex-wrap: wrap; gap: 6px; }
   .lv li { font-size: .86rem; padding: 4px 11px; border-radius: 99px; background: var(--pan2); border: 1px solid var(--line2); }
   .lv li i { font-style: normal; color: var(--faint); margin-left: 4px; }
+  .lv li[style] { color: var(--c); border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--pan2)); font-weight: 600; }
+  .lv li.rb[style] { -webkit-text-fill-color: transparent; background-color: transparent; background-image: linear-gradient(90deg, #f43a2a, #f8961e, #e0e04a, #3ce060, #22dcf6, #6a7af0, #b46ad0); -webkit-background-clip: text; background-clip: text; color: transparent; border-color: #b46ad0; }
+  .lv li.rb i { color: var(--faint); -webkit-text-fill-color: var(--faint); }
   .lv li.hid { border-style: dashed; color: var(--dim); }
+  .feat li b { color: var(--ink); }
   .feat { margin-top: 20px; } .feat ul { display: grid; gap: 7px; }
   .feat li { position: relative; padding-left: 18px; color: #cfd2d4; font-size: .96rem; }
   .feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); }
@@ -181,15 +185,17 @@
         </dl>
         <div class="lv">
           <h4>난이도 4단계</h4>
-          <ol><li>Normal</li><li>Hard</li><li>Lunatic</li><li>Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
+          <ol><li style="--c:#e0e04a">Normal</li><li style="--c:#f43a2a">Hard</li><li style="--c:#b46ad0">Lunatic</li><li style="--c:#22dcf6">Unspeakable</li><li class="hid">숨겨진 난이도 · 모드</li></ol>
         </div>
         <div class="feat">
           <h4>특징</h4>
           <ul>
-            <li>중간보스 · 건작보스 · 최종보스까지 이어지는 진행</li>
-            <li>광산에 일반 마린을 넣으면 영웅 마린으로 바뀝니다</li>
-            <li>혼자 해도 끝까지 갈 수 있도록 솔로 보너스가 있습니다</li>
-            <li>기부 · 환전 · 칭호</li>
+            <li><b>개별 건작</b> : 건작을 부순 사람에게만 그 건작 유닛이 보입니다</li>
+            <li><b>데스카운트 제한</b> : 마린이 정해진 수 이상 죽으면 패배 (여럿이면 Hard 300 · Lunatic 400 · Unspeakable 450)</li>
+            <li>맨 아래에서 위로 진영을 하나씩 뚫고 올라가 최종보스까지</li>
+            <li>광산에 일반 마린을 넣으면 영웅 마린 (10,000원)으로 바뀝니다</li>
+            <li>채팅으로 인구 기부 (<code>@색 인구</code>, 4인 이상)</li>
+            <li>혼자 Lunatic 이상을 고르면 처음부터 공격력 1.5배</li>
           </ul>
         </div>
         <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/length2-v3.32/MSF_Length2_v3.32.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>세로2 다운로드 <small>63.4 MB</small></a>
@@ -209,7 +215,7 @@
       <div class="info">
         <span class="tag">MAP 02 · MSF_BabyMon</span>
         <h3>마린키우기 BabyMon <small>v1.23</small></h3>
-        <p>문명 단계를 이름으로 한 다섯 난이도와 다양한 보스 패턴이 있는 마린키우기입니다.</p>
+        <p>문명 단계를 이름으로 한 다섯 난이도와, 보스마다 다른 패턴을 피하고 막는 마린키우기입니다.</p>
         <dl class="meta">
           <div><dt>인원</dt><dd>1 ~ 5명</dd></div>
           <div><dt>맵 크기</dt><dd>192 × 192 · Installation</dd></div>
@@ -218,15 +224,16 @@
         </dl>
         <div class="lv">
           <h4>난이도 5단계</h4>
-          <ol><li>Planetary<i>입문</i></li><li>Stellar<i>도전</i></li><li>Galactic<i>지옥</i></li><li>Universal<i>극한</i></li><li>Multiversal<i>불가능</i></li></ol>
+          <ol><li style="--c:#e0e04a">Planetary<i>입문</i></li><li style="--c:#f43a2a">Stellar<i>도전</i></li><li style="--c:#22dcf6">Galactic<i>지옥</i></li><li style="--c:#b46ad0">Universal<i>극한</i></li><li class="rb" style="--c:#f8961e">Multiversal<i>불가능</i></li></ol>
         </div>
         <div class="feat">
           <h4>특징</h4>
           <ul>
-            <li>중간보스 · 건작보스 · 최종보스, 보스마다 다른 패턴</li>
-            <li>패링 패턴 : 점이 원 안에 들어오면 SPACE</li>
-            <li>2단계 이상은 92분 30초부터 15분마다 강유닛 웨이브</li>
-            <li>솔로 플레이 지원 · 기부 · 환전 · 칭호</li>
+            <li><b>중간보스 6명</b>, 보스마다 다른 패턴 : 마린을 끌어당기는 개미지옥, 점이 원 안에 들어오면 SPACE로 막는 패링, 하늘에서 떨어지는 탄</li>
+            <li><b>최종보스 BABYMONSTER</b> : 머리 · 갈비뼈 탄막을 피하는 패턴 (인원수에 맞춰 조정)</li>
+            <li>잡건물 · 일반 건작 일부가 판마다 무작위로 나옵니다</li>
+            <li>2단계 이상 : 중간보스가 나올 때 궤도 폭격, 92분 30초부터 15분마다 강유닛 웨이브 (4번째마다 더 센 웨이브)</li>
+            <li>난이도가 오를수록 화려해지는 난이도 이름 효과</li>
           </ul>
         </div>
         <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/babymon-v1.23/MSF_BabyMon_v1.23.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>BabyMon 다운로드 <small>54.1 MB</small></a>
