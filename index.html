@@ -106,6 +106,21 @@
   .feat li { position: relative; padding-left: 18px; color: #cfd2d4; font-size: .96rem; }
   .feat li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); }
   .info .btn { width: 100%; margin-top: 24px; }
+  /* 패치 노트 */
+  .notes { margin-top: 20px; } .notes h4 { margin: 0 0 8px; font-size: .86rem; color: var(--faint); font-weight: 600; }
+  .pn { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 13px; }
+  .pn h5 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+  .pn h5 time { font-size: .8rem; font-weight: 500; color: var(--faint); }
+  .pn ul { display: grid; gap: 3px; }
+  .pn li { position: relative; padding-left: 14px; font-size: .92rem; color: #cfd2d4; }
+  .pn li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+  .pn li.h { padding-left: 0; margin-top: 4px; font-weight: 650; color: var(--ink); } .pn li.h::before { display: none; }
+  .pn li.s { padding-left: 28px; font-size: .86rem; color: var(--dim); } .pn li.s::before { left: 16px; width: 4px; height: 4px; background: var(--faint); }
+  .old summary { cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--dim); font-size: .92rem; list-style: none; }
+  .old summary::-webkit-details-marker { display: none; }
+  .old summary::before { content: "▸"; color: var(--lime); transition: transform .15s; } .old[open] summary::before { transform: rotate(90deg); }
+  .old summary:hover { color: var(--ink); }
+  .old .list { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; padding-right: 4px; scrollbar-color: var(--line2) transparent; }
   .map.next { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
   .map.next .gal .main { aspect-ratio: 1600 / 950; }
 
@@ -178,12 +193,12 @@
       </div>
       <div class="info">
         <span class="tag">MAP 01 · MSF_Length2</span>
-        <h3>마린키우기 세로2 <small>v3.32</small></h3>
+        <h3>마린키우기 세로2 <small>v3.33</small></h3>
         <p>아래에서 위로 뚫고 올라가는 세로형 마린키우기입니다.</p>
         <dl class="meta">
           <div><dt>인원</dt><dd>1 ~ 5명</dd></div>
           <div><dt>맵 크기</dt><dd>64 × 256 · Space Platform</dd></div>
-          <div><dt>올린 날</dt><dd>2026-12-17</dd></div>
+          <div><dt>올린 날</dt><dd>2026-12-19</dd></div>
           <div><dt>파일 크기</dt><dd>63.4 MB</dd></div>
         </dl>
         <div class="lv">
@@ -194,14 +209,29 @@
           <h4>특징</h4>
           <ul>
             <li><b>히든 난이도 頂點(정점)</b> : Unspeakable보다 위의 숨은 난이도. 중간보스가 더 강해지고 데스카운트 제한은 525 (혼자 700)</li>
-            <li><b>개별 건작</b> : 건작을 부순 사람에게만 그 건작 유닛이 보입니다</li>
+            <li><b>개별 건작</b> : 건작을 부순 사람에게만 그 건작 유닛이 보입니다 (적 공격으로 부서지면 모두)</li>
             <li><b>데스카운트 제한</b> : 마린이 정해진 수 이상 죽으면 패배 (여럿이면 Hard 300 · Lunatic 400 · Unspeakable 450)</li>
             <li>맨 아래에서 위로 진영을 하나씩 뚫고 올라가 최종보스까지</li>
             <li><b>인구 기부</b> <span class="new">NEW</span> : 채팅으로 다른 사람에게 인구를 줄 수 있습니다 (<code>@색 인구</code>, 4인 이상)</li>
             <li>혼자 Lunatic 이상을 고르면 처음부터 공격력 1.5배</li>
           </ul>
         </div>
-        <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/length2-v3.32/MSF_Length2_v3.32.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>세로2 다운로드 <small>63.4 MB</small></a>
+        <div class="notes">
+          <h4>패치 노트</h4>
+          <div class="pn"><h5>v3.33 <time datetime="2026-12-19">2026-12-19</time></h5><ul><li>개별건작 · 잡건물 소유자가 다른 플레이어로 잡히던 오류 수정</li><li>적 공격으로 부서진 개별건작은 모든 플레이어 공격 가능</li><li>계급 효과 · 엔딩 문구 오류 수정</li></ul></div>
+          <details class="old"><summary>지난 패치 노트 7개</summary>
+            <div class="list">
+              <div class="pn"><h5>v3.32 <time datetime="2026-12-17">2026-12-17</time></h5><ul><li>건작보스 때 환전율 증가</li></ul></div>
+              <div class="pn"><h5>v3.31 <time datetime="2026-12-15">2026-12-15</time></h5><ul><li>최종보스 밸런스 · 브금 수정</li><li>일부 오류 수정</li></ul></div>
+              <div class="pn"><h5>v3.3 <time datetime="2026-12-14">2026-12-14</time></h5><ul><li>인구 기부 추가 (4 인 이상)</li><li class="s">채팅에 @색 인구 (예 @연두 48 = 연두에게 인구 48 기부)</li><li>건작 밸런스 수정</li></ul></div>
+              <div class="pn"><h5>v3.2 <time datetime="2026-12-12">2026-12-12</time></h5><ul><li>EVF 모드 추가 (난이도 고를 때 채팅 @EVF)</li><li>솔로 플레이 (루나틱 이상) 처음부터 공격력 1.5 배</li></ul></div>
+              <div class="pn"><h5>v3.12 <time datetime="2026-12-10">2026-12-10</time></h5><ul><li>일부 오류 수정</li></ul></div>
+              <div class="pn"><h5>v3.11 <time datetime="2026-12-08">2026-12-08</time></h5><ul><li>센터 · 템플 · 코쿤 강유닛 개별건작 해제</li></ul></div>
+              <div class="pn"><h5>v3.1 <time datetime="2026-12-07">2026-12-07</time></h5><ul><li>화홀 특수색상 추가</li><li>포토 캐논 공격 속도 , 개별건작 안 풀리던 오류 , 노라드 무적 유닛 , 사이언스 퍼실리티 , 리더보드 頂點 데스 제한 표시 수정</li></ul></div>
+            </div>
+          </details>
+        </div>
+        <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/length2-v3.33/MSF_Length2_v3.33.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>세로2 다운로드 <small>63.4 MB</small></a>
       </div>
     </article>
 
@@ -237,6 +267,38 @@
             <li><b>잡건물 · 일반 건작 일부가 판마다 무작위로</b> 나옵니다</li>
             <li><b>환전율 · 진행도 표시</b> : 화면 맨 위에 지금 환전율(ExRate)과 진행도(ClearRate)가 계속 표시됩니다</li>
           </ul>
+        </div>
+        <div class="notes">
+          <h4>패치 노트</h4>
+          <div class="pn"><h5>v1.23</h5><ul><li>솔로 플레이 · 환전율 밸런스 조정</li><li>최종보스 머리 패턴 인원수별로 조정</li></ul></div>
+          <details class="old"><summary>지난 패치 노트 24개</summary>
+            <div class="list">
+              <div class="pn"><h5>v1.22</h5><ul><li>칭호 오류 수정</li></ul></div>
+              <div class="pn"><h5>v1.21</h5><ul><li>트리거 최적화 및 마이너 버그 수정</li><li>중보 · 최종보스 밸런스 조정</li><li>4단계 칭호 추가</li></ul></div>
+              <div class="pn"><h5>v1.2</h5><ul><li>난이도별 적 색상 변경</li><li>포토캐논 스택 데미지 하향</li><li>잡건물 · 일반건작 일부만 무작위로 등장</li></ul></div>
+              <div class="pn"><h5>v1.12</h5><ul><li>포토캐논 스택 데미지 하향</li></ul></div>
+              <div class="pn"><h5>v1.11</h5><ul><li>아콘 모션 오류 수정 , 강유닛 웨이브 시야 공유</li></ul></div>
+              <div class="pn"><h5>v1.1</h5><ul><li>4단계 이상 멀티스탑 · 멀티홀드 추가 , Ion 렉 개선 , 건작보스 검정 바닥</li><li>중보 · 최종보스 밸런스 조정</li></ul></div>
+              <div class="pn"><h5>v1.05</h5><ul><li>4,5단계 환전율 증가</li><li>3단계 칭호추가</li></ul></div>
+              <div class="pn"><h5>v1.04</h5><ul><li>탄막피지컬 최고점 KimDeath님 한계로 최종보스 머리 패턴 밸런스 조정</li></ul></div>
+              <div class="pn"><h5>v1.03</h5><ul><li>최종보스 머리 패턴 제대로 안 나오는 오류 수정</li></ul></div>
+              <div class="pn"><h5>v1.02</h5><ul><li>최종보스 구간 마린 공중 재배치 (v1.0 · v1.01 에서 빠져 있던 것)</li><li>3 · 4 · 5인 최저 환전율 +1</li><li>최종보스 MB1 갈비뼈 탄 1발로</li></ul></div>
+              <div class="pn"><h5>v1.01</h5><ul><li>3단계 이하 포토 영구클로킹 해제 (v1.0 에서 안 되던 것 수정)</li></ul></div>
+              <div class="pn"><h5>v1.0</h5><ul><li>최종보스 BABYMONSTER 추가 (최종 건물 파괴 후 등장)</li><li>최종보스 · 중보 처치 문구 · 처치 소리</li><li>환전율 조정 (3 · 4 · 5인 -1 , 건작 진행 · 영작 처치에 따라 감소)</li><li>MB1 흰 점선 원 패턴 느리게</li><li>3단계 이하 포토 영구클로킹 해제</li></ul></div>
+              <div class="pn"><h5>v0.5</h5><ul><li class="s">■ 추가</li><li>최종 건물을 부수면 클리어 문구 (20초 뒤 승리)</li><li class="s">인원수 (SOLO · DOUBLE · TRIPLE · QUADRUPLE · QUINTUPLE CLEAR) · 난이도 · 플레이 시간 · 데스 표시</li><li>칭호 【Stellar Solo】 불꽃 효과</li><li class="s">■ 변경</li><li>리더보드 = 포인트 · 데스 · 난이도명 (난이도명 다시 표시)</li><li>화면 맨 위 환전율 줄 끝 빈칸 없앰</li><li>이름 효과 흐르는 속도 절반은 마린 · 영웅마린 · 배럭 · 컴샛만 (나머지 유닛 · 난이도 이름은 원래 속도)</li></ul></div>
+              <div class="pn"><h5>v0.42</h5><ul><li class="s">■ 추가</li><li>화면 맨 위에 환전율 (ExRate) · 진행도 (ClearRate) 표시</li><li class="s">진행도 = 건작 99 % + 중간보스 · 건작보스 1 %</li><li>중간보스 건물 (Warp Gate) 파괴 문구 효과</li><li>칭호 【Galactic Solo】 추가 (3단계 솔로 클리어)</li><li>칭호 이름 변경 : 【Stellar 2nd】 → 【Stellar Solo】</li><li class="s">■ 밸런스 변경</li><li>마린 · 영웅마린 수 제한 (둘 다 인구 1)</li><li class="s">모든 사람 합 : 1단계 500 / 2단계 600 / 3단계 700 / 4 · 5단계 800 , 인원수로 나눔 (나가면 남은 사람 몫이 커짐)</li><li class="s">인구가 꽉 차면 배럭에서 마린 · 영웅마린 생산이 막힘</li><li>3 · 4 · 5인 : 건작을 25 · 50 · 75 % 부술 때마다 환전율 조금씩 감소 (최대 -2 %)</li><li class="s">1 · 2인은 그대로</li><li>건작보스 · 최종 건물 무적 해제 : 적 (오버로드 제외) 이 30기 이하일 때만 대기 시간이 흐름</li><li class="s">건작보스 대기 10초 → 30초</li><li>건작보스를 부수면 웨이브가 멈춤</li><li>중간보스 1 안전지대 폭격 (3단계 이상) : 안전 원 1개 → 2개 , 크기 줄임 (반지름 112 → 80)</li><li class="s">두 안전 원은 서로 겹치지 않게 나옴</li><li class="s">■ 변경</li><li>리더보드 = 데스 · 포인트만 (난이도명 뺌)</li><li>이름 효과 · 칭호 흐르는 속도 절반</li><li>중간보스 3 패링 설명을 짧게</li><li>2 ~ 5단계 오프닝 곡이 겹쳐 들리던 것 (돌림노래) 수정</li><li class="s">■ 버그 수정</li><li>영웅마린이 많을 때 중간보스 4 플레이그 즉사가 안 되던 문제 수정</li><li>중간보스 1 처치 뒤 오버로드 탐지가 안 켜지던 문제 수정</li><li>영작을 잡을 때 문구 · 점수가 한 번 더 나올 수 있던 문제 수정 (Europa 점수 +75,000 하나로)</li><li>일부 영웅 유닛 (Montag 등) 이름 장식이 깨지던 문제 수정</li><li class="s">■ 최적화</li><li>트리거 대폭 줄임</li></ul></div>
+              <div class="pn"><h5>v0.41</h5><ul><li class="s">■ 추가</li><li>난이도마다 다른 오프닝 곡</li><li class="s">1단계 IVE - ELEVEN / 2단계 BABYMONSTER - I LIKE IT / 3단계 BABYMONSTER - Really Like You</li><li class="s">4단계 BABYMONSTER - SUGAR HONEY ICE TEA / 5단계 BABYMONSTER - Psycho</li><li>중간보스마다 이름 효과 색이 다름 (중간보스 1 ~ 6 : 빨강 · 주황 · 노랑 · 초록 · 하늘 · 파랑)</li><li>건작보스 · 최종 건물 이름 효과 추가 (봉인이 풀리듯 글자가 하나씩 드러남)</li><li class="s">■ 변경</li><li>워프로 등장하는 유닛 늘어남 (아칸 종류만 제외)</li><li class="s">포탑 · 영구 은폐 유닛 · 리버도 이제 워프로 등장</li></ul></div>
+              <div class="pn"><h5>v0.4</h5><ul><li class="s">■ 버그 수정</li><li>판이 길어질수록 캔낫 (유닛 생성 한도) 이 점점 차서 게임이 끝나던 문제 수정</li><li class="s">자리가 막혀 맵에 나오지 못한 적 유닛이 보이지 않는 채로 유닛 칸을 계속 차지하던 문제 (웨이브 · 건작 · 분열 · 건작보스)</li><li class="s">이제 나오지 못한 유닛은 바로 사라집니다</li><li class="s">■ 밸런스 변경</li><li>3단계 이상에서 분열 강유닛으로 7。7。7 · Magma · Destroy 가 나오지 않음</li><li class="s">30분 이후 웨이브 · 서플라이 · 그 밖의 건물을 부쉈을 때 나오는 분열 강유닛</li></ul></div>
+              <div class="pn"><h5>v0.36</h5><ul><li class="s">■ 밸런스 변경</li><li>중간보스 난이도별 차이 강화</li><li class="s">중간보스 1 · 2 : 예전 2 ~ 5단계 세기를 1 ~ 4단계로 한 칸씩 당김 (5단계는 예전 5단계 그대로)</li><li class="s">중간보스 6 : 체력이 줄 때마다 패턴이 하나씩 열리던 방식 → 난이도에 따라 처음부터 (1단계 추적 뇌운 · 방사 포격 / 2단계 + 은폐 기동 / 3단계 + 궤도 폭격 / 4 · 5단계 + 격납고 포드)</li><li>3단계 이상에서 중간보스 마지막 체력 발악 패턴 추가</li><li class="s">중간보스 1 : 야마토 포 간격 약 3초 (예전 5.5 ~ 6초)</li><li class="s">중간보스 2 : 개미지옥 · 모래 매몰이 두 배로 자주</li><li class="s">중간보스 3 : 패링 나선이 한 번 더 빨라짐</li><li class="s">중간보스 4 : 인스네어 전환 · 지정 낙하가 두 배로 자주</li><li class="s">중간보스 5 : 연쇄 번개 · 피뢰침 · 뇌운이 두 배로 자주</li><li class="s">중간보스 6 : 은폐 기동 · 궤도 폭격이 자주 , 패턴 사이 쉬는 시간 절반</li><li>중간보스 3 패링</li><li class="s">3단계 이상 나선이 더 빠르고 판정 시간이 짧아짐 (약 1초 → 0.7초)</li><li class="s">체력 리젠 때 패링 원 둘레에 시즈탱크 소환</li><li>중간보스 4 : 2단계부터 지정 낙하 대상 1명 더 (2단계 1 → 2 , 5단계 3 → 4) , 인스네어 무기 시간 2초 → 3초</li><li>중간보스 6 : 체력 리젠 때 은폐 기동</li><li>중간보스 1 불장판 데미지 +1,200 (2단계 기준 900 → 2,100)</li><li>중간보스 5 낙뢰 잔상 데미지 +1,200 (1단계 1,200 → 2,400) , 잔상 시간 증가</li><li class="s">■ 버그 수정</li><li>중간보스 3 등장 때 패링 (SPACE) 설명이 안 나오던 문제 수정</li><li class="s">■ 추가</li><li>2단계 솔로 클리어 칭호 【Stellar 2nd】</li><li class="s">■ 최적화</li><li>트리거 최적화</li></ul></div>
+              <div class="pn"><h5>v0.35</h5><ul><li class="s">■ 버그 수정</li><li>캔낫 (유닛 생성 한도) 이 실제보다 일찍 뜨던 문제 수정</li><li class="s">중간보스 6 · 건작보스 패턴을 지난 뒤로 남은 유닛 칸이 조금씩 사라지던 문제</li><li class="s">이제 정말로 유닛을 더 만들 수 없을 때만 캔낫이 잡힙니다 (예전 : 인구수 1,600 이상이어도 캔낫)</li><li>인구수 표시 정확도 개선</li><li class="s">이펙트 · 시즈탱크 포탑처럼 인구수에 안 잡히던 유닛도 포함</li></ul></div>
+              <div class="pn"><h5>v0.34</h5><ul><li class="s">■ 추가</li><li>솔로 플레이 지원 : 혼자서 3단계 이상을 고르면 시작할 때 미네랄 지급</li><li class="s">3단계 100,000 / 4단계 150,000 / 5단계 200,000</li><li>본진 디텍터 유닛 추가 (선택 · 이동 불가)</li><li class="s">중간보스 1 을 처치하면 탐지가 켜져 본진 근처의 클로킹 적이 보입니다</li><li class="s">■ 밸런스 변경</li><li>2단계 이상에서 중간보스가 등장하는 순간 보스 주변에 궤도 폭격</li><li class="s">바닥에 경고가 깔린 뒤 2~3초 후 폭발 , 등장할 때는 보스 근처에서 잠시 물러나세요</li><li class="s">폭격 범위 안 마린 · 영웅마린은 즉사</li><li>이온캐논에서 나오는 유닛이 안개 속에서도 보이도록 시야 공유</li></ul></div>
+              <div class="pn"><h5>v0.33</h5><ul><li class="s">■ 버그 수정</li><li>배럭 「자동환전(F)」을 눌러도 환전이 안 되고 아르타니스가 남던 문제 수정</li><li class="s">누르면 바로 킬 점수가 미네랄로 바뀝니다 (EX 환전과 같은 비율)</li><li class="s">■ 밸런스 변경</li><li>뉴클리어 사일로 파괴 시 핵이 기지에만 1발 떨어지도록 변경 (3단계 이상)</li><li class="s">(예전 : 기지 + 사일로 자리 2발)</li><li>포톤캐논 체력 하향 : 450,000 → 200,000</li><li>이온캐논 캔낫 완화</li><li class="s">젠 때 생기던 폭발 이펙트를 원 가운데 1개씩으로 줄임</li><li class="s">이온캐논 이펙트 유닛 수를 인구수에 반영</li><li class="s">■ 추가</li><li>중간보스 3 건물을 부수면 패링 방법 안내 (점이 원 안에 들어오면 SPACE!)</li><li>제작자 칭호 추가</li><li>오프닝 목소리 추가</li><li class="s">■ 최적화</li><li>트리거 정리 (약 12% 감소) , 플레이 내용은 그대로입니다</li></ul></div>
+              <div class="pn"><h5>v0.32</h5><ul><li class="h">90분 이후 강유닛 웨이브 개편</li><li>92분 30초부터 15분마다 강유닛 웨이브가 나옵니다 (2단계 이상)</li><li>4번째 웨이브마다 "센 웨이브" (평소보다 3단계 위 유닛)</li><li>센 웨이브가 지나갈 때마다 다음 웨이브부터 한 단계씩 강해집니다</li><li>공중 유닛 단계가 끝나면 최상위 위험 유닛이 함께 나옵니다 (위험 유닛 2종 추가)</li><li>4 · 5단계는 2 · 3단계보다 한 티어 위에서 시작합니다</li><li>웨이브 아비터가 공격 명령을 안 듣던 문제 수정</li><li class="h">건작</li><li>Ion 건작 지속시간 2배</li><li>세레브레이트 건작 유닛 티어 재조정</li><li class="h">칭호</li><li>2단계 첫 솔로 클리어 기념 칭호 추가 : 【Stellar 1st】 (불꽃</li></ul></div>
+              <div class="pn"><h5>v0.31</h5><ul><li>난이도별 환전율 조정</li><li>유닛 처치 점수 조정</li><li>업그레이드 비용 조정 (공업 최대 125 / 방업 최대 250)</li><li>중보 3 패링 : 경기장 밖에 있는 사람 때문에 핵폭발이 터지던 문제 수정</li><li class="s">(이제 보스 근처에 마린이 있는 사람이 실패했을 때만 터집니다)</li></ul></div>
+              <div class="pn"><h5>v0.3</h5><ul><li class="h">중보 2 완전 개편</li><li>감염 패턴 삭제 → 새 패턴 : 모래 구멍 · 비비기 · 개미지옥 · 모래 매몰</li><li>개미지옥은 마린 위에 생겨서 끌어당깁니다</li><li class="h">중보 4</li><li>낙하 패턴에 플레이그 탄 · 인스네어 탄이 섞여 떨어짐 (예고 점선 빨강 / 파랑)</li><li class="s">[90분 이후 강유닛 웨이브 추가] (v0.32 에서 개편)</li><li class="h">기타</li><li>5단계 공중 웨이브가 한 종류만 나오던 문제 수정</li><li>같은 마린이 패턴 대상에 두 번 잡히던 문제 수정</li><li>죽는 중인 마린이 패턴 대상이 되던 문제 수정</li></ul></div>
+              <div class="pn"><h5>v0.2</h5><ul><li>기부 기능 열림 (P4 · P5 기부 유닛 비용 0)</li><li>영웅 처치 문구 효과 (가운데부터 한 글자씩 나타남)</li><li>중보 2 감염 : 확산 삭제 , 첫 감염 인원 난이도별 2 · 2 · 3 · 3 · 4명 , 주기 12 ~ 8초</li><li>건작보스 처치 후 승리 처리 정리</li><li>영웅 처치 문구가 몰려서 한 번에 나오던 문제 · 오류 수정</li></ul></div>
+            </div>
+          </details>
         </div>
         <a class="btn pri" href="https://github.com/Sekdo/Sekdo.github.io/releases/download/babymon-v1.23/MSF_BabyMon_v1.23.scx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>BabyMon 다운로드 <small>54.1 MB</small></a>
       </div>
