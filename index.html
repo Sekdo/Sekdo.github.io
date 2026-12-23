@@ -79,12 +79,23 @@
   .gal .th button img { width: 100%; height: 100%; object-fit: cover; }
   .gal .th button:hover { opacity: .9; } .gal .th button[aria-pressed="true"] { border-color: var(--lime); opacity: 1; }
   .gal .th button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-  .mapimg { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; margin-top: 18px; color: inherit; text-decoration: none; width: fit-content; max-width: 100%; }
-  .mapimg img { height: 280px; width: auto; border-radius: 10px; border: 1px solid var(--line2); background: #000; transition: border-color .15s; }
-  .mapimg.wide { width: 100%; margin-top: 0; } .mapimg.wide img { width: 100%; height: auto; }
-  .mapimg:hover img { border-color: var(--lime); }
-  .mapimg:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 10px; }
-  .mapimg b { display: block; font-size: 1rem; } .mapimg span span { display: block; margin-top: 2px; font-size: .86rem; color: var(--dim); }
+  .gal .main { position: relative; }
+  .mapbtn { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; background: rgba(10,12,16,.8); color: #fff; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+  .mapbtn svg { width: 16px; height: 16px; }
+  .mapbtn:hover { border-color: var(--lime); color: var(--lime); }
+  #mapview { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #06080b; color: #fff; }
+  #mapview[open] { display: flex; flex-direction: column; }
+  #mapview::backdrop { background: #06080b; }
+  #mapview .top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(14px, 3vw, 32px); border-bottom: 1px solid var(--line2); }
+  #mapview .top b { min-width: 0; font-size: 1rem; line-height: 1.35; }
+  #mapview .top div { flex: none; display: flex; gap: 8px; }
+  #mapview button { font: inherit; font-size: .9rem; font-weight: 700; color: #fff; background: none; border: 1px solid var(--line2); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  #mapview button:hover { border-color: var(--lime); }
+  #mapview .pic { flex: 1; min-height: 0; overflow: auto; }
+  #mapview .in { box-sizing: border-box; width: max-content; min-width: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center; }
+  #mapview img { display: block; flex: none; cursor: zoom-in; user-select: none; }
+  #mapview.big .pic { cursor: grab; } #mapview.big img { cursor: inherit; } #mapview.drag .pic { cursor: grabbing; }
+  .mapbtn:focus-visible, #mapview button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
   .credit { margin-top: 10px; font-size: .82rem; color: var(--faint); }
   .credit a { color: var(--dim); }
   .info .tag { display: inline-block; font: 600 .78rem "Cascadia Mono", Consolas, monospace; color: var(--faint); letter-spacing: .06em; }
@@ -130,6 +141,7 @@
   .old .list { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; padding-right: 4px; scrollbar-color: var(--line2) transparent; }
   .map.next { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
   .map.next .gal .main { aspect-ratio: 1600 / 950; }
+  .map.next .gal .main.strip { aspect-ratio: 4 / 1; }
 
   /* 넣는 법 */
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; counter-reset: s; }
@@ -191,13 +203,12 @@
 
     <article class="map" id="length2">
       <div class="gal">
-        <div class="main"><img src="img/l21.webp" width="1280" height="560" alt="마린키우기 세로2 게임 화면 : 마린 부대가 적 진영과 싸우는 장면"></div>
+        <div class="main"><img src="img/l21.webp" width="1280" height="560" alt="마린키우기 세로2 게임 화면 : 마린 부대가 적 진영과 싸우는 장면"><button type="button" class="mapbtn" data-map="img/map_length2.webp" data-name="마린키우기 세로2" data-w="1024" data-h="4096"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
         <div class="th">
           <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/l21.webp" data-alt="마린키우기 세로2 게임 화면 : 마린 부대가 적 진영과 싸우는 장면"><img src="img/l21.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/l22.webp" data-alt="마린키우기 세로2 게임 화면 : 푸른 폭발이 일어나는 장면"><img src="img/l22.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/l23.webp" data-alt="마린키우기 세로2 게임 화면 : 최종보스 Rhegb 패턴"><img src="img/l23.webp" width="1280" height="560" alt="" loading="lazy"></button>
         </div>
-        <a class="mapimg" href="img/map_length2.webp" target="_blank" rel="noopener"><img src="img/map_length2_s.webp" width="160" height="640" alt="마린키우기 세로2 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (1024 × 4096)</span></span></a>
       </div>
       <div class="info">
         <span class="tag">MAP 01 · MSF_Length2</span>
@@ -248,13 +259,12 @@
 
     <article class="map" id="babymon">
       <div class="gal">
-        <div class="main"><img src="img/bm1.webp" width="1280" height="560" alt="마린키우기 BabyMon 게임 화면 : 마린 부대와 프로토스 진영의 큰 전투" loading="lazy"></div>
+        <div class="main"><img src="img/bm1.webp" width="1280" height="560" alt="마린키우기 BabyMon 게임 화면 : 마린 부대와 프로토스 진영의 큰 전투" loading="lazy"><button type="button" class="mapbtn" data-map="img/map_babymon.webp" data-name="마린키우기 BabyMon" data-w="2048" data-h="2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
         <div class="th">
           <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/bm1.webp" data-alt="마린키우기 BabyMon 게임 화면 : 마린 부대와 프로토스 진영의 큰 전투"><img src="img/bm1.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/bm2.webp" data-alt="마린키우기 BabyMon 게임 화면 : 폭발이 이어지는 전투"><img src="img/bm2.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/bm3.webp" data-alt="마린키우기 BabyMon 게임 화면 : 불길에 휩싸인 보스"><img src="img/bm3.webp" width="1280" height="560" alt="" loading="lazy"></button>
         </div>
-        <a class="mapimg" href="img/map_babymon.webp" target="_blank" rel="noopener"><img src="img/map_babymon_s.webp" width="640" height="640" alt="마린키우기 BabyMon 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (2048 × 2048)</span></span></a>
       </div>
       <div class="info">
         <span class="tag">MAP 02 · MSF_BabyMon</span>
@@ -322,13 +332,12 @@
 
     <article class="map" id="palm1">
       <div class="gal">
-        <div class="main"><img src="img/p11.webp" width="1280" height="560" alt="마린키우기 팜아1 게임 화면 : 최종보스 둘레로 흰 빛 탄이 퍼지는 장면" loading="lazy"></div>
+        <div class="main"><img src="img/p11.webp" width="1280" height="560" alt="마린키우기 팜아1 게임 화면 : 최종보스 둘레로 흰 빛 탄이 퍼지는 장면" loading="lazy"><button type="button" class="mapbtn" data-map="img/map_palm1.webp" data-name="마린키우기 팜아1" data-w="2048" data-h="2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
         <div class="th">
           <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/p11.webp" data-alt="마린키우기 팜아1 게임 화면 : 최종보스 둘레로 흰 빛 탄이 퍼지는 장면"><img src="img/p11.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/p12.webp" data-alt="마린키우기 팜아1 게임 화면 : 마린 부대가 저그 진영을 부수는 장면"><img src="img/p12.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/p13.webp" data-alt="마린키우기 팜아1 게임 화면 : 저그 유닛 무리와 마린 부대의 전투"><img src="img/p13.webp" width="1280" height="560" alt="" loading="lazy"></button>
         </div>
-        <a class="mapimg" href="img/map_palm1.webp" target="_blank" rel="noopener"><img src="img/map_palm1_s.webp" width="640" height="640" alt="마린키우기 팜아1 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (2048 × 2048)</span></span></a>
       </div>
       <div class="info">
         <span class="tag">MAP 03 · MSF_Palm1</span>
@@ -364,13 +373,12 @@
 
     <article class="map" id="palm2">
       <div class="gal">
-        <div class="main"><img src="img/p21.webp" width="1280" height="560" alt="마린키우기 팜아2 게임 화면 : 마린 부대가 건작보스 둘레의 흰 빛 고리와 싸우는 장면" loading="lazy"></div>
+        <div class="main"><img src="img/p21.webp" width="1280" height="560" alt="마린키우기 팜아2 게임 화면 : 마린 부대가 건작보스 둘레의 흰 빛 고리와 싸우는 장면" loading="lazy"><button type="button" class="mapbtn" data-map="img/map_palm2.webp" data-name="마린키우기 팜아2" data-w="2048" data-h="2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
         <div class="th">
           <button type="button" aria-pressed="true" aria-label="1번 화면" data-src="img/p21.webp" data-alt="마린키우기 팜아2 게임 화면 : 마린 부대가 건작보스 둘레의 흰 빛 고리와 싸우는 장면"><img src="img/p21.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="2번 화면" data-src="img/p22.webp" data-alt="마린키우기 팜아2 게임 화면 : 푸른 폭풍이 줄지어 터지는 장면"><img src="img/p22.webp" width="1280" height="560" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="3번 화면" data-src="img/p23.webp" data-alt="마린키우기 팜아2 게임 화면 : 탱크 대열과 마린 부대의 전투"><img src="img/p23.webp" width="1280" height="560" alt="" loading="lazy"></button>
         </div>
-        <a class="mapimg" href="img/map_palm2.webp" target="_blank" rel="noopener"><img src="img/map_palm2_s.webp" width="640" height="640" alt="마린키우기 팜아2 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (2048 × 2048)</span></span></a>
       </div>
       <div class="info">
         <span class="tag">MAP 04 · MSF_Palm2</span>
@@ -404,9 +412,8 @@
         <p>지금 만들고 있는 다음 맵입니다. 출시되면 이 자리에서 받을 수 있습니다.</p>
       </div>
       <div class="gal">
-        <div class="main"><img src="editor/img/hero.webp" width="1600" height="950" alt="섹디터로 마린키우기 I 을 연 화면" loading="lazy"></div>
+        <div class="main"><img src="editor/img/hero.webp" width="1600" height="950" alt="섹디터로 마린키우기 I 을 연 화면" loading="lazy"><button type="button" class="mapbtn" data-map="img/map_msfi.webp" data-name="마린키우기 I" data-w="2048" data-h="2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
         <p class="credit">섹디터로 연 맵 화면</p>
-        <a class="mapimg" href="img/map_msfi.webp" target="_blank" rel="noopener"><img src="img/map_msfi_s.webp" width="640" height="640" alt="마린키우기 I 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (2048 × 2048)</span></span></a>
       </div>
     </article>
 
@@ -417,7 +424,7 @@
         <p>지금 만들고 있는 맵입니다. 출시되면 이 자리에서 받을 수 있습니다.</p>
       </div>
       <div class="gal">
-        <a class="mapimg wide" href="img/map_width2.webp" target="_blank" rel="noopener"><img src="img/map_width2_s.webp" width="1280" height="320" alt="마린키우기 가로2 맵 전체 이미지" loading="lazy"><span><b>맵 이미지</b><span>눌러서 크게 보기 (4096 × 1024)</span></span></a>
+        <div class="main strip"><img src="img/map_width2_s.webp" width="1280" height="320" alt="마린키우기 가로2 맵 전체 이미지" loading="lazy"><button type="button" class="mapbtn" data-map="img/map_width2.webp" data-name="마린키우기 가로2" data-w="4096" data-h="1024"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>맵 크게 보기</button></div>
       </div>
     </article>
   </div>
@@ -455,7 +462,36 @@
   </div>
 </footer>
 
+<dialog id="mapview" aria-labelledby="mapview-t">
+  <div class="top"><b id="mapview-t"></b><div><button type="button" class="zoom">크게 보기</button><button type="button" class="close">닫기</button></div></div>
+  <div class="pic"><div class="in"><img alt="" draggable="false"></div></div>
+</dialog>
+
 <script>
+(() => {
+  // 맵 전체 이미지 : 처음 = 화면에 맞춤 , 크게 보기 = 원본 크기 (끌어서 움직임)
+  const d = document.getElementById('mapview'), pic = d.querySelector('.pic'), im = d.querySelector('img'), zb = d.querySelector('.zoom');
+  let W = 1, H = 1, big = false, drag = null, moved = false;
+  function size(px, py) { // px · py = 확대할 자리 (그림 안 0 ~ 1)
+    const s = big ? 1 : Math.min(1, pic.clientWidth / W, pic.clientHeight / H);
+    im.style.width = W * s + 'px'; im.style.height = H * s + 'px';
+    d.classList.toggle('big', big); zb.textContent = big ? '화면에 맞추기' : '크게 보기';
+    if (big) { pic.scrollLeft = W * px - pic.clientWidth / 2; pic.scrollTop = H * py - pic.clientHeight / 2; }
+  }
+  document.querySelectorAll('.mapbtn').forEach(b => b.addEventListener('click', () => {
+    W = +b.dataset.w; H = +b.dataset.h; big = false;
+    im.removeAttribute('src'); im.src = b.dataset.map; im.alt = b.dataset.name + ' 맵 전체 이미지'; d.querySelector('b').textContent = b.dataset.name;
+    document.documentElement.style.overflow = 'hidden'; d.showModal(); size();
+  }));
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  d.querySelector('.close').addEventListener('click', () => d.close());
+  zb.addEventListener('click', () => { big = !big; size(.5, .5); });
+  im.addEventListener('click', e => { if (moved) return; const r = im.getBoundingClientRect(); big = !big; size((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  pic.addEventListener('pointerdown', e => { moved = false; if (big && e.pointerType === 'mouse' && e.button === 0) drag = [e.clientX, e.clientY, pic.scrollLeft, pic.scrollTop]; });
+  addEventListener('pointermove', e => { if (!drag) return; const x = e.clientX - drag[0], y = e.clientY - drag[1]; if (Math.abs(x) + Math.abs(y) > 5) { moved = true; d.classList.add('drag'); } pic.scrollLeft = drag[2] - x; pic.scrollTop = drag[3] - y; });
+  addEventListener('pointerup', () => { drag = null; d.classList.remove('drag'); });
+  addEventListener('resize', () => { if (d.open && !big) size(); });
+})();
 document.querySelectorAll('.gal').forEach(g => {
   const main = g.querySelector('.main img'), bs = [...g.querySelectorAll('.th button')];
   bs.forEach(b => b.addEventListener('click', () => {
